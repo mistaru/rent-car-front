@@ -1,7 +1,7 @@
 export type HomeLang = 'ru' | 'en' | 'kg';
 
 const ru = {
-  nav: { cars: 'Автомобили', tours: 'Туры', foreigners: 'Для иностранцев', terms: 'Условия', contacts: 'Контакты', catalog: 'Каталог', about: 'О компании', rules: 'Условия и оплата' },
+  nav: { cars: 'Автомобили', tours: 'Туры', foreigners: 'Для иностранцев', contacts: 'Контакты', catalog: 'Каталог', about: 'О компании', rules: 'Условия и оплата' },
   book: 'Забронировать',
   kicker: 'Аренда авто и туры по Кыргызстану',
   title: 'Кыргызстан открывается за рулём',
@@ -10,7 +10,7 @@ const ru = {
   viewTours: 'Смотреть туры',
   servicesTitle: 'Чем мы занимаемся',
   services: [
-    { id: 'rent', title: 'Аренда автомобилей', text: 'Внедорожники и кроссоверы на короткий и долгий срок. Пробег не ограничен, помощь на связи 24/7. Багажник, лебёдку или палатку можно взять у нас.' },
+    { id: 'rent', title: 'Аренда автомобилей', text: 'Легковые авто и внедорожники для города и горных дорог. Пробег не ограничен, помощь на связи 24/7.' },
     { id: 'tours', title: 'Туры по Кыргызстану', text: 'Маршруты к озёрам, ущельям и юртовым стоянкам. Раздел с турами скоро появится.' },
     { id: 'foreigners', title: 'Для иностранных гостей', text: 'Поддержка на английском и помощь с оформлением. Доставим автомобиль по Кыргызстану, Казахстану и Узбекистану.' },
   ],
@@ -19,15 +19,6 @@ const ru = {
   from: 'от',
   perDay: 'сутки',
   viewAll: 'Смотреть все',
-  termsTitle: 'Условия аренды',
-  terms: [
-    { title: 'Документы', text: 'Водительское удостоверение КР. Иностранцам — международное удостоверение или нотариальный перевод на русский.' },
-    { title: 'Возраст и стаж', text: 'От 23 до 60 лет, стаж вождения от 3 лет.' },
-    { title: 'Залог', text: '$500 наличными. Возвращаем при возврате автомобиля.' },
-    { title: 'Оплата', text: 'Наличные, банковская карта или перевод.' },
-    { title: 'Страховка', text: 'Автомобили застрахованы, включая ответственность перед третьими лицами.' },
-    { title: 'Территория', text: 'Кыргызстан. Выезд в Казахстан и Узбекистан согласуйте с нами заранее.' },
-  ],
   address: 'Бишкек, ул. Бакаева 140/1, офис 305, БЦ Sky Plaza',
   writeUs: 'Написать нам',
 };
@@ -37,7 +28,7 @@ export type HomeNavId = keyof typeof ru.nav;
 export const HOME_TEXTS: Record<HomeLang, typeof ru> = {
   ru,
   en: {
-    nav: { cars: 'Cars', tours: 'Tours', foreigners: 'For visitors', terms: 'Terms', contacts: 'Contacts', catalog: 'Catalog', about: 'About us', rules: 'Terms and payment' },
+    nav: { cars: 'Cars', tours: 'Tours', foreigners: 'For visitors', contacts: 'Contacts', catalog: 'Catalog', about: 'About us', rules: 'Terms and payment' },
     book: 'Book now',
     kicker: 'Car rental and tours in Kyrgyzstan',
     title: 'Discover Kyrgyzstan from behind the wheel',
@@ -46,7 +37,7 @@ export const HOME_TEXTS: Record<HomeLang, typeof ru> = {
     viewTours: 'View tours',
     servicesTitle: 'What we do',
     services: [
-      { id: 'rent', title: 'Car rental', text: 'SUVs and crossovers for short and long trips. Unlimited mileage and 24/7 support. Roof racks, winches and tents are available on request.' },
+      { id: 'rent', title: 'Car rental', text: 'Cars and SUVs for the city and mountain roads. Unlimited mileage and 24/7 support.' },
       { id: 'tours', title: 'Tours in Kyrgyzstan', text: 'Routes to lakes, gorges and yurt camps. The tours section is coming soon.' },
       { id: 'foreigners', title: 'For international guests', text: 'Support in English and help with paperwork. We deliver cars across Kyrgyzstan, Kazakhstan and Uzbekistan.' },
     ],
@@ -55,20 +46,11 @@ export const HOME_TEXTS: Record<HomeLang, typeof ru> = {
     from: 'from',
     perDay: 'day',
     viewAll: 'View all',
-    termsTitle: 'Rental terms',
-    terms: [
-      { title: 'Documents', text: 'Kyrgyz driving licence. Visitors need an international licence or a notarised translation into Russian.' },
-      { title: 'Age and experience', text: 'From 23 to 60 years old, at least 3 years of driving experience.' },
-      { title: 'Deposit', text: '$500 in cash, refunded when you return the car.' },
-      { title: 'Payment', text: 'Cash, bank card or bank transfer.' },
-      { title: 'Insurance', text: 'All cars are insured, including third-party liability.' },
-      { title: 'Rental area', text: 'Kyrgyzstan. Trips to Kazakhstan and Uzbekistan must be agreed with us in advance.' },
-    ],
     address: 'Office 305, Sky Plaza, 140/1 Bakaev St, Bishkek',
     writeUs: 'Message us',
   },
   kg: {
-    nav: { cars: 'Унаалар', tours: 'Турлар', foreigners: 'Чет элдиктерге', terms: 'Шарттар', contacts: 'Байланыш', catalog: 'Каталог', about: 'Компания жөнүндө', rules: 'Шарттары жана төлөм' },
+    nav: { cars: 'Унаалар', tours: 'Турлар', foreigners: 'Чет элдиктерге', contacts: 'Байланыш', catalog: 'Каталог', about: 'Компания жөнүндө', rules: 'Шарттары жана төлөм' },
     book: 'Брондоо',
     kicker: 'Кыргызстан боюнча унаа ижарасы жана турлар',
     title: 'Кыргызстанды рулда отуруп ачыңыз',
@@ -77,7 +59,7 @@ export const HOME_TEXTS: Record<HomeLang, typeof ru> = {
     viewTours: 'Турларды көрүү',
     servicesTitle: 'Биз эмне кылабыз',
     services: [
-      { id: 'rent', title: 'Унаа ижарасы', text: 'Жол тандабастар жана кроссоверлер кыска жана узак мөөнөткө. Жүрүү аралыгы чектелбейт, 24/7 жардам беребиз. Багажник, лебёдка же чатыр ала аласыз.' },
+      { id: 'rent', title: 'Унаа ижарасы', text: 'Шаарга жана тоо жолдоруна жеңил унаалар жана жол тандабастар. Жүрүү аралыгы чексиз, 24/7 байланыштабыз.' },
       { id: 'tours', title: 'Кыргызстан боюнча турлар', text: 'Көлдөргө, капчыгайларга жана боз үй конуштарына маршруттар. Турлар бөлүмү жакында ачылат.' },
       { id: 'foreigners', title: 'Чет элдик конокторго', text: 'Англис тилинде колдоо жана документтерге жардам. Унааны Кыргызстан, Казакстан жана Өзбекстан боюнча жеткиребиз.' },
     ],
@@ -86,15 +68,6 @@ export const HOME_TEXTS: Record<HomeLang, typeof ru> = {
     from: '',
     perDay: 'сутка',
     viewAll: 'Баарын көрүү',
-    termsTitle: 'Ижара шарттары',
-    terms: [
-      { title: 'Документтер', text: 'КР айдоочулук күбөлүгү. Чет элдиктерге — эл аралык күбөлүк же орус тилине нотариалдык котормо.' },
-      { title: 'Жаш жана стаж', text: '23 жаштан 60 жашка чейин, айдоо стажы 3 жылдан кем эмес.' },
-      { title: 'Күрөө', text: '$500 накталай. Унааны кайтарганда кайра беребиз.' },
-      { title: 'Төлөм', text: 'Накталай, банк картасы же которуу.' },
-      { title: 'Камсыздандыруу', text: 'Унаалар камсыздандырылган, үчүнчү жактардын алдындагы жоопкерчилик да кирет.' },
-      { title: 'Аймак', text: 'Кыргызстан. Казакстанга жана Өзбекстанга чыгууну биз менен алдын ала макулдашыңыз.' },
-    ],
     address: 'Бишкек, Бакаев көчөсү 140/1, 305-офис, Sky Plaza',
     writeUs: 'Бизге жазыңыз',
   },

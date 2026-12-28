@@ -426,3 +426,45 @@ $gold: #e2b33c;
   font-weight: 600;
   color: $blue;
 }
+
+// Как в исходном макете
+.home--original {
+  .home-header .home-btn {
+    min-height: 44px;
+    padding: 0 24px;
+  }
+
+  .home-footer__mountains {
+    background: #faf7f0;
+  }
+
+  .home-footer .home-logo {
+    font-size: 24px;
+    letter-spacing: normal;
+  }
+
+  .home-hero__kicker,
+  .home-service h3 {
+    line-height: normal;
+  }
+
+  @media (min-width: 601px) {
+    .home-footer__inner {
+      align-items: stretch;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .home-nav {
+      flex-wrap: wrap;
+      gap: 0 24px;
+    }
+
+    .home-header .home-btn {
+      display: inline-flex;
+      order: 2;
+      flex-basis: 100%;
+      margin-bottom: 12px;
+    }
+  }
+}

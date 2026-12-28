@@ -1,6 +1,6 @@
 <template>
-  <div class="home">
-    <HomeHeader :nav="['cars', 'tours', 'foreigners', 'terms', 'contacts']" ornament />
+  <div class="home home--original">
+    <HomeHeader :nav="['cars', 'tours', 'foreigners', 'contacts']" ornament />
 
     <section class="home-hero">
       <div class="home__container home-hero__inner">
@@ -41,12 +41,6 @@
       <section id="cars" class="home__container home-section">
         <h2>{{ t.carsTitle }}</h2>
         <HomeCars :vehicles="vehicles" />
-        <router-link to="/vehicles" class="home-btn home-btn--blue home-section__more">{{ t.viewAll }}</router-link>
-      </section>
-
-      <section id="terms" class="home__container home-section">
-        <h2>{{ t.termsTitle }}</h2>
-        <HomeTerms />
       </section>
     </div>
 
@@ -59,7 +53,6 @@ import { useHomeLang, useHomeVehicles } from '@/composables/useHome';
 import HomeCars from '@/components/home/HomeCars.vue';
 import HomeFooter from '@/components/home/HomeFooter.vue';
 import HomeHeader from '@/components/home/HomeHeader.vue';
-import HomeTerms from '@/components/home/HomeTerms.vue';
 
 const { t } = useHomeLang();
 const { vehicles, heroPhoto } = useHomeVehicles(3);
