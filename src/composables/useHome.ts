@@ -8,6 +8,8 @@ export const WHATSAPP_URL = 'https://wa.me/996222472222';
 
 // Временно, для показа: в тестовой базе у машин нет рабочих фото
 const TEST_HOST = '178.104.61.164';
+// Тестовые фото и отзывы не должны попасть на прод
+export const IS_TEST_SITE = [TEST_HOST, 'localhost'].includes(window.location.hostname);
 const DEMO_PHOTOS = [4, 5, 6, 1, 2, 3].map(n => `/demo/car-${n}.jpg`);
 
 function withDemoPhotos(vehicles: Vehicle[]): Vehicle[] {

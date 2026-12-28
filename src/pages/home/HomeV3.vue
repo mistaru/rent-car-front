@@ -1,13 +1,14 @@
 <template>
-  <div class="trip">
+  <div class="trip" :lang="locale" :dir="lang === 'ar' ? 'rtl' : 'ltr'">
     <header class="trip-header trip-pad">
       <div class="trip-logo">Iron Horse <span>Asia</span></div>
       <nav>
-        <a href="#cars">Машины</a>
-        <a href="#price">Цена</a>
-        <a href="#faq">Вопросы</a>
-        <a :href="WHATSAPP_URL" target="_blank" rel="noopener">+996 222 472 222</a>
+        <a v-for="(label, id) in v3.nav" :key="id" :href="`#${id}`">{{ label }}</a>
+        <a :href="WHATSAPP_URL" target="_blank" rel="noopener" dir="ltr">+996 222 472 222</a>
       </nav>
+      <div class="trip-langs">
+        <button v-for="l in V3_LANGS" :key="l.code" type="button" :aria-pressed="l.code === lang" @click="pickLang(l.code)">{{ l.label }}</button>
+      </div>
     </header>
 
     <section class="trip-hero trip-pad" :style="{ background: route.scene.sky }">
@@ -34,8 +35,8 @@
       </svg>
       <div class="trip-hero__inner">
         <div class="trip-hero__text">
-          <h1>Куда едем по Кыргызстану?</h1>
-          <p>Выберите место. Подскажем машину для этой дороги и сразу покажем цену.</p>
+          <h1>{{ v3.title }}</h1>
+          <p>{{ v3.lead }}</p>
           <div class="trip-routes">
             <button
               v-for="r in ROUTES"
@@ -44,7 +45,7 @@
               :aria-pressed="r.id === route.id"
               @click="pickRoute(r)"
             >
-              {{ r.name }}
+              {{ v3.routes[r.id].name }}
             </button>
           </div>
         </div>
@@ -53,22 +54,22 @@
           <div class="trip-card__body">
             <div>
               <strong>{{ carName(car) }}</strong>
-              <small>{{ route.why }}</small>
+              <small>{{ v3.routes[route.id].why }}</small>
             </div>
             <div class="trip-row">
-              <span>На сколько дней</span>
+              <span>{{ v3.daysLabel }}</span>
               <span class="trip-days">
-                <button type="button" aria-label="Меньше дней" @click="days = Math.max(1, days - 1)">−</button>
+                <button type="button" :aria-label="v3.less" @click="days = Math.max(1, days - 1)">−</button>
                 <b aria-live="polite">{{ days }}</b>
-                <button type="button" aria-label="Больше дней" @click="days = Math.min(60, days + 1)">+</button>
+                <button type="button" :aria-label="v3.more" @click="days = Math.min(60, days + 1)">+</button>
               </span>
             </div>
             <div class="trip-row">
-              <small>${{ dayPrice(car) }} × {{ days }}</small>
-              <span class="trip-total">от ${{ total }}</span>
+              <small dir="ltr">${{ dayPrice(car) }} × {{ days }}</small>
+              <span class="trip-total">{{ v3.from }} <bdi dir="ltr">${{ total }}</bdi></span>
             </div>
-            <router-link class="trip-btn" :to="{ name: 'Checkout', params: { id: car.id } }">Забронировать</router-link>
-            <a :href="whatsappLink" target="_blank" rel="noopener" class="trip-link">Спросить в WhatsApp</a>
+            <router-link class="trip-btn" :to="{ name: 'Checkout', params: { id: car.id } }">{{ v3.book }}</router-link>
+            <a :href="whatsappLink" target="_blank" rel="noopener" class="trip-link">{{ v3.ask }}</a>
           </div>
         </div>
       </div>
@@ -76,14 +77,14 @@
 
     <section class="trip-facts trip-pad">
       <div class="trip-grid">
-        <span>Пробег без ограничений</span><span>На связи 24/7</span><span>Предоплата от 10%</span><span>Доставка по трём странам</span>
+        <span v-for="fact in v3.facts" :key="fact">{{ fact }}</span>
       </div>
     </section>
 
     <section id="cars" class="trip-section trip-pad">
       <div class="trip-inner">
-        <h2>Выберите свою машину</h2>
-        <p>Цена сразу за вашу поездку: {{ daysText }}. Нажмите на машину, и расчёт обновится.</p>
+        <h2>{{ v3.carsTitle }}</h2>
+        <p>{{ v3.carsLead }} {{ daysText }}</p>
         <div class="trip-grid trip-grid--cars">
           <button
             v-for="v in shownCars"
@@ -95,87 +96,99 @@
           >
             <img v-if="v.images?.[0]" :src="v.images[0]" alt="">
             <span class="trip-row"><strong>{{ carName(v) }}</strong><b>${{ dayPrice(v) * days }}</b></span>
-            <span class="trip-car__pick">{{ v.id === car?.id ? 'Выбрана' : 'Выбрать эту' }}</span>
+            <span class="trip-car__pick">{{ v.id === car?.id ? v3.chosen : v3.choose }}</span>
           </button>
         </div>
-        <router-link to="/vehicles" class="trip-btn trip-btn--blue">Смотреть все машины</router-link>
+        <router-link to="/vehicles" class="trip-btn trip-btn--blue">{{ v3.allCars }}</router-link>
       </div>
     </section>
 
     <section id="price" class="trip-section trip-section--gold trip-pad">
       <div class="trip-inner trip-cols">
         <div>
-          <h2>Сколько вы заплатите</h2>
-          <div class="trip-row trip-line"><span>Сейчас, чтобы закрепить машину</span><b>${{ prepay }}</b></div>
-          <div class="trip-row trip-line"><span>При получении машины</span><b>${{ total - prepay }}</b></div>
-          <div class="trip-row trip-line"><span>Залог, вернём после поездки</span><b>$500</b></div>
-          <div class="trip-row trip-line"><span>Доплата за километры</span><b>$0</b></div>
+          <h2>{{ v3.priceTitle }}</h2>
+          <div class="trip-row trip-line"><span>{{ v3.price[0] }}</span><b>${{ prepay }}</b></div>
+          <div class="trip-row trip-line"><span>{{ v3.price[1] }}</span><b>${{ total - prepay }}</b></div>
+          <div class="trip-row trip-line"><span>{{ v3.price[2] }}</span><b>$500</b></div>
+          <div class="trip-row trip-line"><span>{{ v3.price[3] }}</span><b>$0</b></div>
         </div>
         <div>
-          <h2>Если планы изменятся</h2>
-          <p>Чем раньше предупредите, тем меньше удержим.</p>
-          <div v-for="c in CANCEL" :key="c.when" class="trip-bar">
-            <span>{{ c.when }}</span><i><i :style="{ width: c.fee }" /></i><b>{{ c.fee }}</b>
+          <h2>{{ v3.cancelTitle }}</h2>
+          <p>{{ v3.cancelLead }}</p>
+          <div v-for="(fee, i) in CANCEL_FEES" :key="fee" class="trip-bar">
+            <span>{{ v3.cancel[i] }}</span><i><i :style="{ width: fee }" /></i><b>{{ fee }}</b>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section v-if="IS_TEST_SITE" class="trip-section trip-pad">
+      <div class="trip-inner">
+        <h2>{{ v3.clientsTitle }}</h2>
+        <div class="trip-grid trip-grid--cars">
+          <figure v-for="(place, i) in v3.testPlaces" :key="place" class="trip-photo">
+            <img :src="`/demo/client-${i + 1}.svg`" alt="">
+            <b>{{ v3.testPhoto }}</b>
+            <figcaption>{{ place }}</figcaption>
+          </figure>
+          <blockquote class="trip-review">
+            <b>{{ v3.testReview }}</b>
+            <p class="trip-review__text">{{ v3.reviewText }}</p>
+            <cite>{{ v3.reviewAuthor }}</cite>
+          </blockquote>
         </div>
       </div>
     </section>
 
     <section id="faq" class="trip-section trip-section--sand trip-pad">
       <div class="trip-inner">
-        <h2>О чём спрашивают до брони</h2>
+        <h2>{{ v3.faqTitle }}</h2>
         <div class="trip-grid trip-grid--faq">
-          <div v-for="f in FAQ" :key="f.q"><h3>{{ f.q }}</h3><p>{{ f.a }}</p></div>
+          <div v-for="f in v3.faq" :key="f.q"><h3>{{ f.q }}</h3><p>{{ f.a }}</p></div>
         </div>
       </div>
     </section>
 
-    <HomeFooter />
+    <HomeFooter dir="ltr" />
 
     <div v-if="car" class="trip-sticky trip-pad">
       <div class="trip-inner trip-row">
-        <div><small>{{ carName(car) }}, {{ daysText }}</small><b>от ${{ total }}</b></div>
-        <router-link class="trip-btn" :to="{ name: 'Checkout', params: { id: car.id } }">Забронировать</router-link>
+        <div><small>{{ carName(car) }}, {{ daysText }}</small><b>{{ v3.from }} <bdi dir="ltr">${{ total }}</bdi></b></div>
+        <router-link class="trip-btn" :to="{ name: 'Checkout', params: { id: car.id } }">{{ v3.book }}</router-link>
       </div>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue';
+import { computed, ref, shallowRef } from 'vue';
 import HomeFooter from '@/components/home/HomeFooter.vue';
-import { WHATSAPP_URL, useHomeVehicles } from '@/composables/useHome';
+import { IS_TEST_SITE, WHATSAPP_URL, useHomeLang, useHomeVehicles } from '@/composables/useHome';
+import { HOME_V3_TEXTS, V3_LANGS, type V3Lang } from '@/const/home-v3-texts';
 import type { Vehicle } from '@/stores/vehicles';
 
 // cars — модели, подходящие для дороги, от лучшей к запасной
 const ROUTES = [
-  { id: 'issyk', name: 'Иссык-Куль', days: 3, cars: ['forester', 'rav', 'tiguan'], why: 'Кроссовера хватит: вдоль озера асфальт', scene: { sky: '#cfe8f7', sun: '#fff3c4', far: '#7fa3c9', mid: '#5f8f7a', near: '#d9b56a' } },
-  { id: 'song', name: 'Сон-Куль', days: 3, cars: ['4runner', 'land cruiser', 'gx', 'x5'], why: 'Нужен внедорожник: грунт и перевалы', scene: { sky: '#fbd9b0', sun: '#fff6dd', far: '#8d86b5', mid: '#6d9a63', near: '#8fb35c' } },
-  { id: 'ala', name: 'Ала-Арча', days: 1, cars: ['rav', 'outback', 'qashqai'], why: 'Кроссовера хватит: ущелье рядом с Бишкеком', scene: { sky: '#d8eefb', sun: '#ffffff', far: '#6f8fb8', mid: '#2f6a57', near: '#4f8a5f' } },
-  { id: 'pamir', name: 'Ош и Памир', days: 10, cars: ['gx', 'land cruiser', '4runner', 'gle'], why: 'Нужен крепкий внедорожник: высокие перевалы', scene: { sky: '#ffd3b8', sun: '#ffe9a8', far: '#a2718a', mid: '#b9694a', near: '#cf8f5a' } },
-];
-const CANCEL = [
-  { when: 'Больше 30 дней', fee: '10%' },
-  { when: '15–30 дней', fee: '20%' },
-  { when: '7–14 дней', fee: '50%' },
-  { when: 'Меньше 7 дней', fee: '100%' },
-];
-const FAQ = [
-  { q: 'Подойдут ли мои права?', a: 'Да, если они кыргызские или международные. Или с нотариальным переводом на русский.' },
-  { q: 'Кому можно за руль?', a: 'Водителям от 23 до 60 лет со стажем от 3 лет.' },
-  { q: 'Можно выехать за границу?', a: 'В Казахстан и Узбекистан можно. Согласуйте выезд с нами заранее.' },
-  { q: 'А если сломаемся в горах?', a: 'Напишите или позвоните в любое время. Мы на связи 24/7.' },
-  { q: 'Чем платить?', a: 'Картой, переводом или наличными. Залог принимаем наличными.' },
-  { q: 'Есть палатка и багажник?', a: 'Да, багажник, лебёдку и палатку можно взять у нас.' },
-];
-const DAY_FORMS: Record<string, string> = { one: 'день', few: 'дня', many: 'дней' };
-const pluralRules = new Intl.PluralRules('ru');
+  { id: 'issyk', days: 3, cars: ['forester', 'rav', 'tiguan'], scene: { sky: '#cfe8f7', sun: '#fff3c4', far: '#7fa3c9', mid: '#5f8f7a', near: '#d9b56a' } },
+  { id: 'song', days: 3, cars: ['4runner', 'land cruiser', 'gx', 'x5'], scene: { sky: '#fbd9b0', sun: '#fff6dd', far: '#8d86b5', mid: '#6d9a63', near: '#8fb35c' } },
+  { id: 'ala', days: 1, cars: ['rav', 'outback', 'qashqai'], scene: { sky: '#d8eefb', sun: '#ffffff', far: '#6f8fb8', mid: '#2f6a57', near: '#4f8a5f' } },
+  { id: 'pamir', days: 10, cars: ['gx', 'land cruiser', '4runner', 'gle'], scene: { sky: '#ffd3b8', sun: '#ffe9a8', far: '#a2718a', mid: '#b9694a', near: '#cf8f5a' } },
+] as const;
+type Route = typeof ROUTES[number];
+const CANCEL_FEES = ['10%', '20%', '50%', '100%'];
+
+const LANG_KEY = 'home-v3-lang';
+const { lang: homeLang, setLang } = useHomeLang();
+const savedLang = V3_LANGS.find(l => l.code === localStorage.getItem(LANG_KEY));
+const lang = ref<V3Lang>(savedLang?.code ?? homeLang.value);
+const locale = computed(() => V3_LANGS.find(l => l.code === lang.value)?.locale ?? 'ru');
+const v3 = computed(() => HOME_V3_TEXTS[lang.value]);
 
 const { vehicles } = useHomeVehicles(100);
 const available = computed(() => vehicles.value.filter(v => v.status === 'available'));
 
-const route = ref(ROUTES[1]);
-const days = ref(route.value.days);
+const route = shallowRef<Route>(ROUTES[1]);
+const days = ref<number>(route.value.days);
 const carId = ref<number | null>(null);
 
 const recommended = computed(() => {
@@ -193,9 +206,17 @@ const shownCars = computed(() => {
 
 const total = computed(() => (car.value ? dayPrice(car.value) * days.value : 0));
 const prepay = computed(() => Math.round(total.value / 10));
-const daysText = computed(() => `${days.value} ${DAY_FORMS[pluralRules.select(days.value)]}`);
+const daysText = computed(() => {
+  const forms = v3.value.dayForms;
+  const form = new Intl.PluralRules(locale.value).select(days.value);
+  return `${days.value} ${forms[form] ?? forms.other}`;
+});
 const whatsappLink = computed(() => {
-  const text = `Здравствуйте! Интересует ${car.value ? carName(car.value) : 'автомобиль'} на ${daysText.value}, маршрут: ${route.value.name}. Расчёт на сайте: от $${total.value}.`;
+  const text = v3.value.message
+    .replace('{car}', car.value ? carName(car.value) : '')
+    .replace('{days}', daysText.value)
+    .replace('{route}', v3.value.routes[route.value.id].name)
+    .replace('{total}', String(total.value));
   return `${WHATSAPP_URL}?text=${encodeURIComponent(text)}`;
 });
 
@@ -207,7 +228,16 @@ function dayPrice(v: Vehicle) {
   return v.minPricePerDay || v.pricePerDay;
 }
 
-function pickRoute(r: typeof ROUTES[number]) {
+pickLang(lang.value);
+
+function pickLang(code: V3Lang) {
+  lang.value = code;
+  localStorage.setItem(LANG_KEY, code);
+  // Подвал общий с v1 и v2, в нём нет китайского и арабского
+  setLang(code === 'zh' || code === 'ar' ? 'en' : code);
+}
+
+function pickRoute(r: Route) {
   route.value = r;
   days.value = r.days;
   carId.value = null;
@@ -247,6 +277,44 @@ $gold: #e2b33c;
 
   nav { display: flex; flex-wrap: wrap; gap: 0 22px; font-size: 16px; font-weight: 500; }
   nav a { padding: 10px 0; text-decoration: none; }
+}
+
+.trip-langs button {
+  padding: 0 8px;
+  min-width: 44px;
+  min-height: 44px;
+  font-weight: 600;
+  text-transform: uppercase;
+
+  &[aria-pressed='true'] { background: $gold; }
+}
+
+.trip-photo {
+  position: relative;
+  overflow: hidden;
+  margin: 0;
+  border-radius: 10px;
+  background: #e6edf7;
+
+  img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+  b { position: absolute; top: 14px; inset-inline-start: 14px; padding: 4px 12px; background: #fff; }
+  figcaption { padding: 14px 20px; font-weight: 600; }
+}
+
+.trip-review {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+  margin: 0;
+  padding: 28px;
+  border-radius: 10px;
+  background: $blue;
+  color: #fff;
+
+  b { align-self: flex-start; padding: 4px 12px; background: #fff; color: $blue; }
+  p.trip-review__text { color: #fff; font-size: 19px; }
+  cite { font-style: normal; }
 }
 
 .trip-logo {
@@ -344,7 +412,7 @@ $gold: #e2b33c;
   overflow: hidden;
   border-radius: 10px;
   background: #e6edf7;
-  text-align: left;
+  text-align: start;
 
   &[aria-pressed='true'] { background: $gold; }
   img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
@@ -377,7 +445,7 @@ $gold: #e2b33c;
   span { flex: 0 0 142px; }
   > i { flex: 1; }
   i i { display: block; height: 26px; background: $blue; }
-  b { flex: 0 0 52px; text-align: right; }
+  b { flex: 0 0 52px; text-align: end; }
 }
 
 .trip-sticky {
