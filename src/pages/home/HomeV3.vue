@@ -163,26 +163,15 @@
 <script setup lang="ts">
 import { computed, ref, shallowRef } from 'vue';
 import HomeFooter from '@/components/home/HomeFooter.vue';
-import { IS_TEST_SITE, WHATSAPP_URL, useHomeLang, useHomeVehicles } from '@/composables/useHome';
-import { HOME_V3_TEXTS, V3_LANGS, type V3Lang } from '@/const/home-v3-texts';
+import { IS_TEST_SITE, WHATSAPP_URL, useHomeVehicles } from '@/composables/useHome';
+import { useTripLang } from '@/composables/useTripLang';
+import { ROUTES, type Route } from '@/const/home-routes';
+import { V3_LANGS } from '@/const/home-v3-texts';
 import type { Vehicle } from '@/stores/vehicles';
 
-// cars — модели, подходящие для дороги, от лучшей к запасной
-const ROUTES = [
-  { id: 'issyk', days: 3, cars: ['forester', 'rav', 'tiguan'], scene: { sky: '#cfe8f7', sun: '#fff3c4', far: '#7fa3c9', mid: '#5f8f7a', near: '#d9b56a' } },
-  { id: 'song', days: 3, cars: ['4runner', 'land cruiser', 'gx', 'x5'], scene: { sky: '#fbd9b0', sun: '#fff6dd', far: '#8d86b5', mid: '#6d9a63', near: '#8fb35c' } },
-  { id: 'ala', days: 1, cars: ['rav', 'outback', 'qashqai'], scene: { sky: '#d8eefb', sun: '#ffffff', far: '#6f8fb8', mid: '#2f6a57', near: '#4f8a5f' } },
-  { id: 'pamir', days: 10, cars: ['gx', 'land cruiser', '4runner', 'gle'], scene: { sky: '#ffd3b8', sun: '#ffe9a8', far: '#a2718a', mid: '#b9694a', near: '#cf8f5a' } },
-] as const;
-type Route = typeof ROUTES[number];
 const CANCEL_FEES = ['10%', '20%', '50%', '100%'];
 
-const LANG_KEY = 'home-v3-lang';
-const { lang: homeLang, setLang } = useHomeLang();
-const savedLang = V3_LANGS.find(l => l.code === localStorage.getItem(LANG_KEY));
-const lang = ref<V3Lang>(savedLang?.code ?? homeLang.value);
-const locale = computed(() => V3_LANGS.find(l => l.code === lang.value)?.locale ?? 'ru');
-const v3 = computed(() => HOME_V3_TEXTS[lang.value]);
+const { lang, locale, v3, pickLang, daysLabel } = useTripLang();
 
 const { vehicles } = useHomeVehicles(100);
 const available = computed(() => vehicles.value.filter(v => v.status === 'available'));
@@ -206,11 +195,7 @@ const shownCars = computed(() => {
 
 const total = computed(() => (car.value ? dayPrice(car.value) * days.value : 0));
 const prepay = computed(() => Math.round(total.value / 10));
-const daysText = computed(() => {
-  const forms = v3.value.dayForms;
-  const form = new Intl.PluralRules(locale.value).select(days.value);
-  return `${days.value} ${forms[form] ?? forms.other}`;
-});
+const daysText = computed(() => daysLabel(days.value));
 const whatsappLink = computed(() => {
   const text = v3.value.message
     .replace('{car}', car.value ? carName(car.value) : '')
@@ -226,15 +211,6 @@ function carName(v: Vehicle) {
 
 function dayPrice(v: Vehicle) {
   return v.minPricePerDay || v.pricePerDay;
-}
-
-pickLang(lang.value);
-
-function pickLang(code: V3Lang) {
-  lang.value = code;
-  localStorage.setItem(LANG_KEY, code);
-  // Подвал общий с v1 и v2, в нём нет китайского и арабского
-  setLang(code === 'zh' || code === 'ar' ? 'en' : code);
 }
 
 function pickRoute(r: Route) {

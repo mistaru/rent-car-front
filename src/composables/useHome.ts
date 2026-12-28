@@ -12,7 +12,7 @@ const TEST_HOST = '178.104.61.164';
 export const IS_TEST_SITE = [TEST_HOST, 'localhost'].includes(window.location.hostname);
 const DEMO_PHOTOS = [4, 5, 6, 1, 2, 3].map(n => `/demo/car-${n}.jpg`);
 
-function withDemoPhotos(vehicles: Vehicle[]): Vehicle[] {
+export function withDemoPhotos(vehicles: Vehicle[]): Vehicle[] {
   if (window.location.hostname !== TEST_HOST) return vehicles;
   return vehicles.map((v, i) => (
     v.images?.some(url => url.includes(TEST_HOST)) ? v : { ...v, images: [DEMO_PHOTOS[i % DEMO_PHOTOS.length]] }
