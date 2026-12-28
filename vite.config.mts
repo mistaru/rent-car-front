@@ -80,6 +80,12 @@ export default defineConfig({
         families: [ {
           name: 'Roboto',
           styles: 'wght@100;300;400;500;700;900',
+        }, {
+          name: 'Oswald',
+          styles: 'wght@600',
+        }, {
+          name: 'Inter',
+          styles: 'wght@400;500;600',
         }],
       },
     }),

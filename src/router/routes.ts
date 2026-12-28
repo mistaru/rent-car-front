@@ -3,7 +3,39 @@ import type { RouteRecordRaw } from 'vue-router';
 const staticRoutes: RouteRecordRaw[] = [
   {
     path: '/',
-    redirect: '/vehicles',
+    name: 'Home',
+    component: () => import('@/pages/home/Variant1.vue'),
+    meta: { public: true },
+  },
+  {
+    path: '/v1',
+    name: 'HomeVariant1',
+    component: () => import('@/pages/home/Variant1.vue'),
+    meta: { public: true },
+  },
+  {
+    path: '/v2',
+    name: 'HomeVariant2',
+    component: () => import('@/pages/home/Variant2.vue'),
+    meta: { public: true },
+  },
+  {
+    path: '/v3',
+    name: 'HomeVariant3',
+    component: () => import('@/pages/home/Variant3.vue'),
+    meta: { public: true },
+  },
+  {
+    path: '/v4',
+    name: 'HomeVariant4',
+    component: () => import('@/pages/home/Variant4.vue'),
+    meta: { public: true },
+  },
+  {
+    path: '/v5',
+    name: 'HomeVariant5',
+    component: () => import('@/pages/home/Variant5.vue'),
+    meta: { public: true },
   },
   {
     path: '/home',
