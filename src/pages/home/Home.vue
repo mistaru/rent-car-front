@@ -1,6 +1,6 @@
 <template>
   <div class="home home--original">
-    <HomeHeader :nav="['cars', 'tours', 'foreigners', 'contacts']" ornament />
+    <HomeHeader :nav="['cars', 'tours', 'foreigners', 'contacts']" ornament hide-langs />
 
     <section class="home-hero">
       <div class="home__container home-hero__inner">
@@ -14,7 +14,7 @@
           </div>
         </div>
         <div class="home-hero__photo">
-          <img v-if="heroPhoto" :src="heroPhoto" alt="">
+          <img src="/iron-horse-hero.svg" alt="">
         </div>
       </div>
     </section>
@@ -54,8 +54,11 @@ import HomeCars from '@/components/home/HomeCars.vue';
 import HomeFooter from '@/components/home/HomeFooter.vue';
 import HomeHeader from '@/components/home/HomeHeader.vue';
 
-const { t } = useHomeLang();
-const { vehicles, heroPhoto } = useHomeVehicles(3);
+// Точная копия макета: только русский, без переключателя языков
+const { lang, t } = useHomeLang();
+lang.value = 'ru';
+
+const { vehicles } = useHomeVehicles(3);
 </script>
 
 <style lang="scss" src="@/styles/home.scss"></style>

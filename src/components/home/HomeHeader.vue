@@ -41,7 +41,7 @@
         <nav class="home-nav">
           <a v-for="id in nav" :key="id" :href="`#${id}`">{{ t.nav[id] }}</a>
         </nav>
-        <div class="home-langs">
+        <div v-if="!hideLangs" class="home-langs">
           <button
             v-for="code in HOME_LANGS"
             :key="code"
@@ -65,6 +65,7 @@ import type { HomeNavId } from '@/const/home-texts';
 defineProps<{
   nav: HomeNavId[];
   ornament?: boolean;
+  hideLangs?: boolean;
 }>();
 
 const { lang, t, setLang } = useHomeLang();
