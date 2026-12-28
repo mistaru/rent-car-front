@@ -1,7 +1,7 @@
 export type HomeLang = 'ru' | 'en' | 'kg';
 
 const ru = {
-  nav: { cars: 'Автомобили', tours: 'Туры', foreigners: 'Для иностранцев', terms: 'Условия', contacts: 'Контакты' },
+  nav: { cars: 'Автомобили', tours: 'Туры', foreigners: 'Для иностранцев', terms: 'Условия', contacts: 'Контакты', catalog: 'Каталог', about: 'О компании', rules: 'Условия и оплата' },
   book: 'Забронировать',
   kicker: 'Аренда авто и туры по Кыргызстану',
   title: 'Кыргызстан открывается за рулём',
@@ -37,7 +37,7 @@ export type HomeNavId = keyof typeof ru.nav;
 export const HOME_TEXTS: Record<HomeLang, typeof ru> = {
   ru,
   en: {
-    nav: { cars: 'Cars', tours: 'Tours', foreigners: 'For visitors', terms: 'Terms', contacts: 'Contacts' },
+    nav: { cars: 'Cars', tours: 'Tours', foreigners: 'For visitors', terms: 'Terms', contacts: 'Contacts', catalog: 'Catalog', about: 'About us', rules: 'Terms and payment' },
     book: 'Book now',
     kicker: 'Car rental and tours in Kyrgyzstan',
     title: 'Discover Kyrgyzstan from behind the wheel',
@@ -68,7 +68,7 @@ export const HOME_TEXTS: Record<HomeLang, typeof ru> = {
     writeUs: 'Message us',
   },
   kg: {
-    nav: { cars: 'Унаалар', tours: 'Турлар', foreigners: 'Чет элдиктерге', terms: 'Шарттар', contacts: 'Байланыш' },
+    nav: { cars: 'Унаалар', tours: 'Турлар', foreigners: 'Чет элдиктерге', terms: 'Шарттар', contacts: 'Байланыш', catalog: 'Каталог', about: 'Компания жөнүндө', rules: 'Шарттары жана төлөм' },
     book: 'Брондоо',
     kicker: 'Кыргызстан боюнча унаа ижарасы жана турлар',
     title: 'Кыргызстанды рулда отуруп ачыңыз',

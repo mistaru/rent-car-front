@@ -1,0 +1,103 @@
+import type { HomeLang } from './home-texts';
+
+// Только сведения со старого сайта ironhorseasia.com, ничего не добавлять от себя
+const ru = {
+  title: 'Аренда автомобилей',
+  place: 'по Кыргызстану, Казахстану и Узбекистану',
+  lead: 'Все категории автомобилей с полной страховкой и неограниченным пробегом.',
+  rent: 'Аренда авто',
+  about: [
+    'Наша компания по аренде внедорожников предоставляет услуги по краткосрочной или долгосрочной аренде автомобилей повышенной проходимости для различных нужд, включая путешествия по сложным маршрутам, активный отдых и деловые поездки.',
+    'В арсенале нашей компании широкий выбор моделей внедорожников и кроссоверов, подходящих для разных условий, включая зимние и горные регионы.',
+    'Дополнительно мы можем предоставить всё необходимое оборудование для активного отдыха на природе: багажники, лебёдки или палатки.',
+    'На все машины включена полная страховка, а также консультация 24/7 в экстренных случаях.',
+    'При необходимости организуем доставку в удобное место одной из трёх стран (Кыргызстан, Казахстан, Узбекистан) в любое время суток.',
+  ],
+  categoriesTitle: 'Категории',
+  categories: [
+    { title: 'Стандартный 4x4', text: 'Приводит в действие все четыре колеса одновременно, обеспечивая повышенную тягу и проходимость по бездорожью. Превосходное сцепление на неровных, скользких поверхностях: снег, грязь, песок или гравий.' },
+    { title: 'Экспедиционный класс', text: 'Для суровых условий бездорожья, поездок на дальние расстояния и по пересечённой местности. Среди основных моделей: Toyota Land Cruiser, Toyota 4Runner, Toyota Sequoia.' },
+    { title: 'Кроссовер', text: 'Сочетает черты внедорожников и легковых автомобилей: более высокое водительское положение, больше внутреннего пространства, комфортная езда и лучшая топливная экономичность.' },
+  ],
+  catalogLead: 'Просмотрите весь список автомобилей для аренды и забронируйте.',
+  rulesTitle: 'Условия аренды',
+  rules: [
+    { title: 'Документы', text: 'Кыргызское водительское удостоверение, международное водительское удостоверение для иностранных граждан или нотариально удостоверенный перевод на русский язык.' },
+    { title: 'Территория аренды', text: 'Кыргызстан, Казахстан, Узбекистан.' },
+    { title: 'Залог', text: '500$ наличными, возвращаемые при возврате автомобиля.' },
+    { title: 'Оплата', text: 'Банковский перевод, наличные, кредитные карты.' },
+    { title: 'Страховка', text: 'Все автомобили полностью застрахованы, включая ответственность перед третьими лицами.' },
+    { title: 'Стаж вождения', text: 'От 3 лет.' },
+    { title: 'Возраст', text: 'От 23 до 60 лет.' },
+  ],
+  offer: 'Договор аренды полностью',
+  social: 'Мы также есть',
+};
+
+export const HOME_V2_TEXTS: Record<HomeLang, typeof ru> = {
+  ru,
+  en: {
+    title: 'Car rental',
+    place: 'in Kyrgyzstan, Kazakhstan and Uzbekistan',
+    lead: 'All categories of cars with full insurance and unlimited mileage.',
+    rent: 'Rent a car',
+    about: [
+      'Our SUV rental company provides short-term or long-term rental of off-road vehicles for various needs, including traveling on difficult routes, outdoor activities and business trips.',
+      'We have a wide range of SUV and crossover models, suitable for various conditions, including winter and mountainous regions.',
+      'Additionally, we can provide all the necessary equipment for outdoor activities: luggage racks, winches or tents.',
+      'Full insurance is included for all cars, as well as 24/7 advice for emergencies.',
+      'If necessary, we can arrange delivery to a convenient location in one of the three countries (Kyrgyzstan, Kazakhstan, Uzbekistan) at any time of the day.',
+    ],
+    categoriesTitle: 'Categories',
+    categories: [
+      { title: 'Standard 4x4', text: 'Powers all four wheels simultaneously, providing improved traction and off-road capability. Excellent traction on uneven, slippery surfaces such as snow, mud, sand or gravel.' },
+      { title: 'Expedition class', text: 'For harsh off-road conditions, long-distance trips and rugged terrain. Among the main models: Toyota Land Cruiser, Toyota 4Runner, Toyota Sequoia.' },
+      { title: 'Crossover', text: 'Combines the characteristics of SUVs and passenger cars: a higher driving position, more interior space, a comfortable ride and better fuel efficiency.' },
+    ],
+    catalogLead: 'View the entire list of cars for rent and book.',
+    rulesTitle: 'Rental conditions',
+    rules: [
+      { title: 'Documents', text: 'Kyrgyz driving license, international driving license for foreign citizens, or a notarized translation into Russian.' },
+      { title: 'Rental area', text: 'Kyrgyzstan, Kazakhstan, Uzbekistan.' },
+      { title: 'Security deposit', text: '$500 in cash, refunded upon return of the car.' },
+      { title: 'Payment', text: 'Bank transfer, cash, credit cards.' },
+      { title: 'Insurance', text: 'All cars are fully insured, including third-party liability.' },
+      { title: 'Driving experience', text: 'From 3 years.' },
+      { title: 'Age', text: 'From 23 to 60 years old.' },
+    ],
+    offer: 'Full rental agreement',
+    social: 'We are also on',
+  },
+  kg: {
+    title: 'Унааны ижарага алуу',
+    place: 'Кыргызстан, Казакстан жана Өзбекстан боюнча',
+    lead: 'Толук камсыздандыруу жана чексиз пробег менен бардык унаа категориялары.',
+    rent: 'Ижара',
+    about: [
+      'Биздин жол тандабасты ижарага берүүчү компания ар кандай муктаждыктар үчүн, анын ичинде татаал маршруттарда саякаттоо, активдүү эс алуу жана иш сапарлары үчүн кыска же узак мөөнөткө унаа ижарага берет.',
+      'Ар кандай шарттарга, анын ичинде кышкы жана тоолуу аймактарга ылайыктуу жол тандабас жана кроссовер моделдеринин кеңири тандоосу бар.',
+      'Мындан тышкары, активдүү эс алуу үчүн бардык зарыл болгон жабдууларды бере алабыз: багажник, лебёдка же чатыр.',
+      'Бардык унаалар толук камсыздандырылган, өзгөчө кырдаалдар үчүн 24/7 консультация бар.',
+      'Зарыл болсо, сутканын каалаган убагында үч өлкөнүн (Кыргызстан, Казакстан, Өзбекстан) биринде ыңгайлуу жерге жеткирүүнү уюштурабыз.',
+    ],
+    categoriesTitle: 'Класстар',
+    categories: [
+      { title: 'Стандарттык 4x4', text: 'Бардык төрт дөңгөлөктү бир эле учурда кыймылдатып, катаал жерлерде өтүү мүмкүнчүлүгүн жогорулатат. Тайгак беттерде жакшы жабышат: кар, саз, кум же шагыл.' },
+      { title: 'Экспедиция классы', text: 'Оор жолдордо, алыскы аралыкка жана катаал жерлерге сапар чегүү үчүн. Негизги моделдердин арасында: Toyota Land Cruiser, Toyota 4Runner, Toyota Sequoia.' },
+      { title: 'Кроссоверлер', text: 'Жол тандабастын жана жеңил унаанын касиеттерин айкалыштырат: айдоочунун орду бийигирээк, ички мейкиндиги көбүрөөк, айдоо ыңгайлуу.' },
+    ],
+    catalogLead: 'Ижарага берилүүчү унаалардын толук тизмесин карап чыгып, брондоңуз.',
+    rulesTitle: 'Ижара шарттары',
+    rules: [
+      { title: 'Документтер', text: 'КР айдоочулук күбөлүгү, чет элдик жарандар үчүн эл аралык күбөлүк же нотариус күбөлөндүргөн орус тилине котормо.' },
+      { title: 'Ижара аймагы', text: 'Кыргызстан, Казакстан, Өзбекстан.' },
+      { title: 'Күрөө', text: '500$ накталай, унааны кайтарганда кайтарылат.' },
+      { title: 'Төлөм', text: 'Эсепке которуу, накталай, кредиттик карталар.' },
+      { title: 'Камсыздандыруу', text: 'Бардык унаалар толук камсыздандырылган, үчүнчү жактардын алдындагы жоопкерчилик да кирет.' },
+      { title: 'Айдоо стажы', text: '3 жылдан жогору.' },
+      { title: 'Жашы', text: '23 жаштан 60 жашка чейин.' },
+    ],
+    offer: 'Ижара келишими толугу менен (орус тилинде)',
+    social: 'Биз ошондой эле',
+  },
+};

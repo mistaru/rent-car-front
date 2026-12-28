@@ -15,6 +15,20 @@ const staticRoutes: RouteRecordRaw[] = [
     meta: { public: true },
   },
   {
+    path: '/ironhourse/v2',
+    alias: '/ironhorse/v2',
+    name: 'IronHorseV2',
+    component: () => import('@/pages/home/HomeV2.vue'),
+    meta: { public: true },
+  },
+  {
+    path: '/ironhourse/v3',
+    alias: '/ironhorse/v3',
+    name: 'IronHorseV3',
+    component: () => import('@/pages/home/HomeV3.vue'),
+    meta: { public: true },
+  },
+  {
     path: '/home',
     redirect: '/bookings',
   },
