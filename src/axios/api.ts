@@ -5,10 +5,11 @@
 
 // ─── Environment Map ──────────────────────────────────────────────────────────
 
-type Env = 'local' | 'staging' | 'production';
+type Env = 'local' | 'test' | 'staging' | 'production';
 
 const ENV_MAP: Record<Env, string> = {
   local:      'http://localhost:8081',
+  test:       'http://178.104.61.164:8080',
   staging:    'https://staging.domain.com',
   production: 'http://178.105.184.173:8080',
 };
@@ -16,6 +17,7 @@ const ENV_MAP: Record<Env, string> = {
 const HOSTNAME_TO_ENV: Array<{ match: string | RegExp; env: Env }> = [
   { match: 'localhost',     env: 'local' },
   { match: '127.0.0.1',    env: 'local' },
+  { match: '178.104.61.164', env: 'test' },
   { match: 'staging.',      env: 'staging' },
 ];
 
