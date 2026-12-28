@@ -6,9 +6,9 @@ import type { Vehicle } from '@/stores/vehicles';
 export const HOME_LANGS: HomeLang[] = ['ru', 'en', 'kg'];
 export const WHATSAPP_URL = 'https://wa.me/996222472222';
 
-// Временно, для показа вариантов: в тестовой базе у машин нет рабочих фото
+// Временно, для показа: в тестовой базе у машин нет рабочих фото
 const TEST_HOST = '178.104.61.164';
-const DEMO_PHOTOS = [1, 2, 3, 4, 5, 6].map(n => `/demo/car-${n}.jpg`);
+const DEMO_PHOTOS = [4, 5, 6, 1, 2, 3].map(n => `/demo/car-${n}.jpg`);
 
 function withDemoPhotos(vehicles: Vehicle[]): Vehicle[] {
   if (window.location.hostname !== TEST_HOST) return vehicles;
