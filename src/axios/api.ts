@@ -5,12 +5,14 @@
 
 // ─── Environment Map ──────────────────────────────────────────────────────────
 
-type Env = 'local' | 'test' | 'staging' | 'production';
+type Env = 'local' | 'test' | 'staging' | 'site' | 'production';
 
 const ENV_MAP: Record<Env, string> = {
   local:      'http://localhost:8081',
   test:       'http://178.104.61.164:8080',
   staging:    'https://staging.domain.com',
+  // Сервер клиента: nginx сам передаёт /api нашему бэкенду
+  site:       window.location.origin,
   production: 'http://178.105.184.173:8080',
 };
 
@@ -19,6 +21,7 @@ const HOSTNAME_TO_ENV: Array<{ match: string | RegExp; env: Env }> = [
   { match: '127.0.0.1',    env: 'local' },
   { match: '178.104.61.164', env: 'test' },
   { match: 'staging.',      env: 'staging' },
+  { match: 'ironhorseasia.com', env: 'site' },
 ];
 
 function resolveEnv(): Env {
