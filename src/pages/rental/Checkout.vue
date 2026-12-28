@@ -604,8 +604,8 @@
                   </span>
                 </div>
 
-                <div class="d-flex justify-space-between mb-2">
-                  <span class="text-body-2 text-medium-emphasis">Service Fee (10%)</span>
+                <div v-if="bookingStore.serviceFee" class="d-flex justify-space-between mb-2">
+                  <span class="text-body-2 text-medium-emphasis">Service Fee</span>
                   <span class="text-body-2 font-weight-medium">${{ bookingStore.serviceFee }}</span>
                 </div>
 

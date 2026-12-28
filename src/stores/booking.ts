@@ -162,7 +162,7 @@ export const useBookingStore = defineStore('booking', () => {
 
   const serviceFee = computed(() => {
     if (priceBreakdown.value) return priceBreakdown.value.serviceFee || 0;
-    return Math.round(rentalRate.value * 0.05);
+    return 0;
   });
 
   const totalAmount = computed(() => {

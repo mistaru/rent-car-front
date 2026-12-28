@@ -194,7 +194,7 @@ const shownCars = computed(() => {
 });
 
 const total = computed(() => (car.value ? dayPrice(car.value) * days.value : 0));
-const prepay = computed(() => Math.round(total.value / 10));
+const prepay = computed(() => Math.round(total.value * 0.15));
 const daysText = computed(() => daysLabel(days.value));
 const whatsappLink = computed(() => {
   const text = v3.value.message

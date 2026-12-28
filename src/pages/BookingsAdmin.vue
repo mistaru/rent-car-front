@@ -700,7 +700,7 @@ onMounted(fetchBookings);
                         <td class="text-body-2 text-medium-emphasis">Доп. услуги</td>
                         <td class="text-body-1 text-right">{{ formatMoney(selectedBooking.addOnsAmount) }}</td>
                       </tr>
-                      <tr>
+                      <tr v-if="selectedBooking.serviceFee">
                         <td class="text-body-2 text-medium-emphasis">Сервисный сбор</td>
                         <td class="text-body-1 text-right">{{ formatMoney(selectedBooking.serviceFee) }}</td>
                       </tr>
