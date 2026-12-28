@@ -6,6 +6,17 @@ import type { Vehicle } from '@/stores/vehicles';
 export const HOME_LANGS: HomeLang[] = ['ru', 'en', 'kg'];
 export const WHATSAPP_URL = 'https://wa.me/996222472222';
 
+// Временно, для показа вариантов: в тестовой базе у машин нет рабочих фото
+const TEST_HOST = '178.104.61.164';
+const DEMO_PHOTOS = [1, 2, 3, 4, 5, 6].map(n => `/demo/car-${n}.jpg`);
+
+function withDemoPhotos(vehicles: Vehicle[]): Vehicle[] {
+  if (window.location.hostname !== TEST_HOST) return vehicles;
+  return vehicles.map((v, i) => (
+    v.images?.some(url => url.includes(TEST_HOST)) ? v : { ...v, images: [DEMO_PHOTOS[i % DEMO_PHOTOS.length]] }
+  ));
+}
+
 const LANG_KEY = 'home-lang';
 const savedLang = localStorage.getItem(LANG_KEY) as HomeLang;
 
@@ -29,7 +40,7 @@ export function useHomeVehicles(size: number) {
   onMounted(async() => {
     try {
       const data = await api.get<{ content: Vehicle[] }>('/api/v1/vehicles', { params: { page: 0, size } });
-      vehicles.value = data.content;
+      vehicles.value = withDemoPhotos(data.content);
     } catch (e) {
       console.error('Failed to fetch vehicles', e);
     }
