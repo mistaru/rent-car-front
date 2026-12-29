@@ -5,11 +5,13 @@
 
 // ─── Environment Map ──────────────────────────────────────────────────────────
 
-type Env = 'local' | 'staging' | 'production';
+type Env = 'local' | 'staging' | 'site' | 'production';
 
 const ENV_MAP: Record<Env, string> = {
   local:      'http://localhost:8081',
   staging:    'https://staging.domain.com',
+  // На домене клиента API доступен по тому же адресу: Caddy передаёт /api бэкенду
+  site:       window.location.origin,
   production: 'http://178.105.184.173:8080',
 };
 
@@ -17,6 +19,7 @@ const HOSTNAME_TO_ENV: Array<{ match: string | RegExp; env: Env }> = [
   { match: 'localhost',     env: 'local' },
   { match: '127.0.0.1',    env: 'local' },
   { match: 'staging.',      env: 'staging' },
+  { match: 'ironhorseasia.com', env: 'site' },
 ];
 
 function resolveEnv(): Env {
