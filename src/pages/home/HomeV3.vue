@@ -1,7 +1,7 @@
 <template>
   <div class="trip" :lang="locale" :dir="lang === 'ar' ? 'rtl' : 'ltr'">
     <header class="trip-header trip-pad">
-      <div class="trip-logo">Iron Horse <span>Asia</span></div>
+      <img class="trip-logo" src="@/assets/iron-horse-logo-header.png" alt="Iron Horse Asia">
       <nav>
         <a v-for="(label, id) in v3.nav" :key="id" :href="`#${id}`">{{ label }}</a>
         <a :href="WHATSAPP_URL" target="_blank" rel="noopener" dir="ltr">+996 222 472 222</a>
@@ -68,6 +68,7 @@
               <small dir="ltr">${{ dayPrice(car) }} × {{ days }}</small>
               <span class="trip-total">{{ v3.from }} <bdi dir="ltr">${{ total }}</bdi></span>
             </div>
+            <small>{{ v3.priceNote }}</small>
             <router-link class="trip-btn" :to="{ name: 'Checkout', params: { id: car.id } }">{{ v3.book }}</router-link>
             <a :href="whatsappLink" target="_blank" rel="noopener" class="trip-link">{{ v3.ask }}</a>
           </div>
@@ -104,20 +105,13 @@
     </section>
 
     <section id="price" class="trip-section trip-section--gold trip-pad">
-      <div class="trip-inner trip-cols">
-        <div>
+      <div class="trip-inner">
+        <div class="trip-price">
           <h2>{{ v3.priceTitle }}</h2>
+          <p>{{ v3.priceNote }}</p>
           <div class="trip-row trip-line"><span>{{ v3.price[0] }}</span><b>${{ prepay }}</b></div>
           <div class="trip-row trip-line"><span>{{ v3.price[1] }}</span><b>${{ total - prepay }}</b></div>
           <div class="trip-row trip-line"><span>{{ v3.price[2] }}</span><b>$500</b></div>
-          <div class="trip-row trip-line"><span>{{ v3.price[3] }}</span><b>$0</b></div>
-        </div>
-        <div>
-          <h2>{{ v3.cancelTitle }}</h2>
-          <p>{{ v3.cancelLead }}</p>
-          <div v-for="(fee, i) in CANCEL_FEES" :key="fee" class="trip-bar">
-            <span>{{ v3.cancel[i] }}</span><i><i :style="{ width: fee }" /></i><b>{{ fee }}</b>
-          </div>
         </div>
       </div>
     </section>
@@ -168,8 +162,6 @@ import { useTripLang } from '@/composables/useTripLang';
 import { ROUTES, type Route } from '@/const/home-routes';
 import { V3_LANGS } from '@/const/home-v3-texts';
 import type { Vehicle } from '@/stores/vehicles';
-
-const CANCEL_FEES = ['10%', '20%', '50%', '100%'];
 
 const { lang, locale, v3, pickLang, daysLabel } = useTripLang();
 
@@ -232,7 +224,7 @@ $gold: #e2b33c;
 
   a { color: inherit; }
   small { display: block; font-size: 15px; color: #43536d; }
-  h1, h2, .trip-logo, .trip-total { font-family: Oswald, sans-serif; font-weight: 600; line-height: 1.1; }
+  h1, h2, .trip-total { font-family: Oswald, sans-serif; font-weight: 600; line-height: 1.1; }
   h1 { max-width: 600px; font-size: clamp(38px, 5vw, 64px); }
   h2 { margin-bottom: 20px; font-size: clamp(32px, 4vw, 46px); }
   h3 { margin-bottom: 6px; font-size: 20px; line-height: 1.3; }
@@ -293,12 +285,7 @@ $gold: #e2b33c;
   cite { font-style: normal; }
 }
 
-.trip-logo {
-  font-size: 24px;
-  text-transform: uppercase;
-
-  span { background: $gold; padding: 0 8px; }
-}
+.trip-logo { display: block; height: 72px; }
 
 .trip-btn {
   display: inline-flex;
@@ -398,11 +385,7 @@ $gold: #e2b33c;
   &__pick { display: block; padding: 8px 20px 20px; font-weight: 600; }
 }
 
-.trip-cols {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
-  gap: 40px 72px;
-}
+.trip-price { max-width: 640px; }
 
 .trip-line {
   align-items: baseline;
@@ -410,18 +393,6 @@ $gold: #e2b33c;
 
   & + & { border-top: 2px solid $blue; }
   b { font-size: 22px; }
-}
-
-.trip-bar {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin-top: 14px;
-
-  span { flex: 0 0 142px; }
-  > i { flex: 1; }
-  i i { display: block; height: 26px; background: $blue; }
-  b { flex: 0 0 52px; text-align: end; }
 }
 
 .trip-sticky {

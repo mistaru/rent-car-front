@@ -68,24 +68,11 @@ $gold: #e2b33c;
 }
 
 .home-logo {
-  font-family: Oswald, sans-serif;
-  font-weight: 600;
-  font-size: 26px;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  color: $blue;
+  display: block;
+  height: 72px;
 
-  &__accent {
-    background: $gold;
-    padding: 0 8px;
-  }
-
-  &--light {
-    color: #fff;
-
-    span {
-      color: $gold;
-    }
+  &--footer {
+    height: 130px;
   }
 }
 
@@ -367,7 +354,7 @@ $gold: #e2b33c;
   }
 
   .home-header .home-logo {
-    font-size: 20px;
+    height: 56px;
   }
 
   .home-langs {
@@ -436,11 +423,6 @@ $gold: #e2b33c;
 
   .home-footer__mountains {
     background: #faf7f0;
-  }
-
-  .home-footer .home-logo {
-    font-size: 24px;
-    letter-spacing: normal;
   }
 
   .home-nav,

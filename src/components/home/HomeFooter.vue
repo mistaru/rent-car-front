@@ -14,7 +14,7 @@
       />
     </svg>
     <div class="home__container home-footer__inner">
-      <div class="home-logo home-logo--light">Iron Horse <span>Asia</span></div>
+      <img class="home-logo home-logo--footer" src="@/assets/iron-horse-logo.png" alt="Iron Horse Asia">
       <div class="home-footer__contacts">
         <a :href="WHATSAPP_URL" target="_blank" rel="noopener">+996 222 472 222</a><br>
         <a href="https://wa.me/996509550089" target="_blank" rel="noopener">+996 509 550 089</a><br>

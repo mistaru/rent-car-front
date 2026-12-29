@@ -1,7 +1,7 @@
 <template>
   <div class="quest" :lang="locale" :dir="lang === 'ar' ? 'rtl' : 'ltr'">
     <header class="quest-header">
-      <div class="quest-logo" dir="ltr">Iron Horse <span>Asia</span></div>
+      <img class="quest-logo" src="@/assets/iron-horse-logo-header.png" alt="Iron Horse Asia">
       <select :value="lang" aria-label="Language" @change="pickLang(($event.target as HTMLSelectElement).value as V3Lang)">
         <option v-for="l in V3_LANGS" :key="l.code" :value="l.code">{{ l.label }}</option>
       </select>
@@ -422,7 +422,7 @@ $gold: #e2b33c;
   color: $blue;
   font: 17px/1.45 Inter, sans-serif;
 
-  h1, .quest-logo { font-family: Oswald, sans-serif; font-weight: 600; line-height: 1.12; }
+  h1 { font-family: Oswald, sans-serif; font-weight: 600; line-height: 1.12; }
   h1 { max-width: 760px; margin: 0; text-wrap: balance; font-size: clamp(29px, 5vw, 54px); outline: none; }
   h2 { margin: 0 0 12px; font-size: 18px; }
   p { margin: 0; }
@@ -443,7 +443,7 @@ $gold: #e2b33c;
   select { min-height: 44px; padding: 0 12px; border: 2px solid $blue; border-radius: 6px; background: #fff; color: $blue; font-weight: 600; }
 }
 
-.quest-logo { font-size: 22px; text-transform: uppercase; span { padding: 0 8px; background: $gold; } }
+.quest-logo { display: block; height: 60px; }
 
 .quest-scene {
   position: relative;

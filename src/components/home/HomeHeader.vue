@@ -37,7 +37,7 @@
         <rect width="100%" height="100%" fill="url(#orn-gold)" opacity="0.13" />
       </svg>
       <div class="home__container home-header__inner">
-        <div class="home-logo">Iron Horse <span class="home-logo__accent">Asia</span></div>
+        <img class="home-logo" src="@/assets/iron-horse-logo-header.png" alt="Iron Horse Asia">
         <nav class="home-nav">
           <a v-for="id in nav" :key="id" :href="`#${id}`">{{ t.nav[id] }}</a>
         </nav>

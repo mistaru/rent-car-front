@@ -40,7 +40,7 @@ const ru = {
   askTitle: 'Что ещё волнует? Нажмите, Як ответит',
   answered: 'Отвечено: {n} из {all}',
   extra: {
-    cancel: { q: 'А если передумаю?', a: 'Больше чем за 30 дней удержим 10%, за 15–30 дней 20%, за 7–14 дней 50%. Позже вернуть не сможем.' },
+    cancel: { q: 'А если передумаю?', a: 'Предоплату не возвращаем. Если предупредите минимум за 2 недели, бронь можно отменить, а предоплату использовать на другие даты.' },
     deposit: { q: 'Какой залог?', a: '$500. Вернём после поездки.' },
     km: { q: 'Есть лимит километров?', a: 'Нет. Катайтесь сколько хотите.' },
     now: { q: 'Деньги спишут сейчас?', a: 'Нет. Вы отправляете только заявку.' },
@@ -89,7 +89,7 @@ export const HOME_V4_TEXTS: Record<V3Lang, typeof ru> = {
     askTitle: 'Anything else on your mind? Tap and Yak will answer',
     answered: 'Answered: {n} of {all}',
     extra: {
-      cancel: { q: 'What if I change my mind?', a: 'We keep 10% if you cancel more than 30 days ahead, 20% for 15–30 days, 50% for 7–14 days. Later than that there is no refund.' },
+      cancel: { q: 'What if I change my mind?', a: 'The prepayment is non-refundable. If you tell us at least 2 weeks ahead, you can cancel the booking and use the prepayment for other dates.' },
       deposit: { q: 'How much is the deposit?', a: '$500. We return it after the trip.' },
       km: { q: 'Is there a mileage limit?', a: 'No. Drive as much as you like.' },
       now: { q: 'Will I be charged now?', a: 'No. You are only sending a request.' },
@@ -135,7 +135,7 @@ export const HOME_V4_TEXTS: Record<V3Lang, typeof ru> = {
     askTitle: 'Дагы эмне кызыктырат? Басыңыз, Топоз жооп берет',
     answered: 'Жооп берилди: {all} ичинен {n}',
     extra: {
-      cancel: { q: 'Оюмду өзгөртсөмчү?', a: '30 күндөн эрте айтсаңыз 10%, 15–30 күндө 20%, 7–14 күндө 50% кармайбыз. Андан кеч болсо кайтарылбайт.' },
+      cancel: { q: 'Оюмду өзгөртсөмчү?', a: 'Алдын ала төлөм кайтарылбайт. Кеминде 2 жума мурун айтсаңыз, брондоону жокко чыгарып, төлөмдү башка күндөргө колдонсо болот.' },
       deposit: { q: 'Күрөө канча?', a: '$500. Сапардан кийин кайтарабыз.' },
       km: { q: 'Километрге чек барбы?', a: 'Жок. Каалашыңызча жүрүңүз.' },
       now: { q: 'Акча азыр алынабы?', a: 'Жок. Сиз өтүнмө гана жөнөтөсүз.' },
@@ -181,7 +181,7 @@ export const HOME_V4_TEXTS: Record<V3Lang, typeof ru> = {
     askTitle: '还有疑问？点一下，牦牛来回答',
     answered: '已回答 {n} / {all}',
     extra: {
-      cancel: { q: '如果我改变主意呢？', a: '提前 30 天以上取消扣 10%，15–30 天扣 20%，7–14 天扣 50%，更晚则不退款。' },
+      cancel: { q: '如果我改变主意呢？', a: '预付款不予退还。如至少提前两周通知我们，可以取消预订，并将预付款用于其他日期。' },
       deposit: { q: '押金多少？', a: '$500，行程结束后退还。' },
       km: { q: '有里程限制吗？', a: '没有，想开多远就开多远。' },
       now: { q: '现在会扣款吗？', a: '不会，您只是提交申请。' },
@@ -227,7 +227,7 @@ export const HOME_V4_TEXTS: Record<V3Lang, typeof ru> = {
     askTitle: 'هل لديك سؤال آخر؟ اضغط وسيجيب الياك',
     answered: 'تمت الإجابة: {n} من {all}',
     extra: {
-      cancel: { q: 'ماذا لو غيّرت رأيي؟', a: 'نخصم 10% قبل أكثر من 30 يومًا، و20% قبل 15–30 يومًا، و50% قبل 7–14 يومًا. بعد ذلك لا يمكن استرداد المبلغ.' },
+      cancel: { q: 'ماذا لو غيّرت رأيي؟', a: 'الدفعة المقدمة غير قابلة للاسترداد. إذا أبلغتنا قبل أسبوعين على الأقل، يمكنك إلغاء الحجز واستخدام الدفعة لتواريخ أخرى.' },
       deposit: { q: 'كم مبلغ التأمين؟', a: '$500، ونعيده بعد الرحلة.' },
       km: { q: 'هل المسافة محدودة؟', a: 'لا. قُد كما تشاء.' },
       now: { q: 'هل سيُخصم المبلغ الآن؟', a: 'لا. أنت ترسل طلبًا فقط.' },
