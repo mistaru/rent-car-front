@@ -1,8 +1,8 @@
 <template>
-  <v-card class="search-bar-card" elevation="2" rounded="xl">
+  <v-card class="search-bar-card" elevation="2" rounded="0">
     <v-card-text>
       <v-row align="center" dense>
-        <v-col cols="12" sm="6" md="3">
+        <v-col cols="12" sm="6" md="2">
           <v-autocomplete
             v-model="selectedVehicleId"
             :items="vehicleStore.vehicles"
@@ -12,7 +12,7 @@
             prepend-inner-icon="mdi-car"
             variant="outlined"
             density="comfortable"
-            rounded="lg"
+            rounded="0"
             hide-details
             placeholder="Search vehicle..."
             persistent-placeholder
@@ -37,7 +37,7 @@
             prepend-inner-icon="mdi-map-marker"
             variant="outlined"
             density="comfortable"
-            rounded="lg"
+            rounded="0"
             hide-details
             placeholder="Search location..."
             persistent-placeholder
@@ -58,7 +58,7 @@
             prepend-inner-icon="mdi-calendar"
             variant="outlined"
             density="comfortable"
-            rounded="lg"
+            rounded="0"
             type="datetime-local"
             hide-details
             persistent-placeholder
@@ -71,18 +71,18 @@
             prepend-inner-icon="mdi-calendar-check"
             variant="outlined"
             density="comfortable"
-            rounded="lg"
+            rounded="0"
             type="datetime-local"
             hide-details
             persistent-placeholder
           />
         </v-col>
-        <v-col cols="12" sm="6" md="3">
+        <v-col cols="12" sm="6" md="2">
           <v-btn
             block
             color="primary"
             size="large"
-            rounded="lg"
+            rounded="0"
             elevation="0"
             @click="vehicleStore.updateSearch({})"
           >
@@ -122,10 +122,3 @@ onMounted(() => {
   }
 });
 </script>
-
-<style scoped>
-.search-bar-card {
-  background: linear-gradient(135deg, rgba(103, 58, 183, 0.03), rgba(63, 81, 181, 0.05));
-  border: 1px solid rgba(103, 58, 183, 0.08);
-}
-</style>

@@ -151,7 +151,6 @@ onBeforeUnmount(() => {
 .car-carousel {
   position: relative;
   width: 100%;
-  border-radius: 16px;
   background: #f0f0f4;
   user-select: none;
 }
@@ -162,7 +161,6 @@ onBeforeUnmount(() => {
   width: 100%;
   height: v-bind(trackHeight);
   overflow: hidden;
-  border-radius: 16px;
 }
 
 /* Слайд абсолютно занимает весь трек */

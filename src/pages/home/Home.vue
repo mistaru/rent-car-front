@@ -1,6 +1,6 @@
 <template>
   <div class="home home--original">
-    <HomeHeader :nav="['cars', 'tours', 'foreigners', 'contacts']" ornament hide-langs />
+    <HomeHeader :nav="['cars', 'tours', 'foreigners', 'contacts']" ornament />
 
     <section class="home-hero">
       <div class="home__container home-hero__inner">
@@ -46,9 +46,9 @@
       <section id="about" class="home__container home-section">
         <h2>{{ t.nav.about }}</h2>
         <div class="v1-about">
-          <p v-for="text in v2.about" :key="text">{{ text }}</p>
+          <p v-for="text in t.about" :key="text">{{ text }}</p>
           <p>
-            {{ v2.social }}:
+            {{ t.social }}:
             <a href="https://www.instagram.com/ironhorseasia" target="_blank" rel="noopener">Instagram</a>
             <a href="https://www.facebook.com/share/18oVhVx1ig/" target="_blank" rel="noopener">Facebook</a>
           </p>
@@ -56,9 +56,9 @@
       </section>
 
       <section id="terms" class="home__container home-section">
-        <h2>{{ v2.rulesTitle }}</h2>
+        <h2>{{ t.rulesTitle }}</h2>
         <div class="home-terms">
-          <div v-for="rule in v2.rules" :key="rule.title" class="home-terms__item">
+          <div v-for="rule in t.rules" :key="rule.title" class="home-terms__item">
             <h3>{{ rule.title }}</h3>
             <p>{{ rule.text }}</p>
           </div>
@@ -66,26 +66,29 @@
       </section>
 
       <section id="clients" class="home__container home-section">
-        <h2>{{ v3.clientsTitle }}</h2>
+        <h2>{{ t.clientsTitle }}</h2>
         <div class="home-grid">
-          <article v-for="review in REVIEWS" :key="review.author" class="v1-review">
-            <img :src="review.photo" :alt="review.car">
-            <small>Из нашего парка: {{ review.car }}</small>
+          <article v-for="(review, i) in t.reviews.items" :key="review.author" class="v1-review">
+            <img :src="REVIEW_CARS[i].photo" :alt="REVIEW_CARS[i].name">
+            <small>{{ t.reviews.fleet }}: {{ REVIEW_CARS[i].name }}</small>
             <p>{{ review.text }}</p>
-            <a :href="TRIPADVISOR_URL" target="_blank" rel="noopener">{{ review.author }}, отзыв на Tripadvisor</a>
+            <a :href="TRIPADVISOR_URL" target="_blank" rel="noopener">{{ review.author }}, {{ t.reviews.source }}</a>
           </article>
           <div class="v1-tripadvisor">
-            <h3>Мы есть на Tripadvisor</h3>
-            <p>Оценка 5,0 из 5, 7 отзывов</p>
-            <a :href="TRIPADVISOR_URL" target="_blank" rel="noopener" class="home-btn home-btn--gold">Смотреть на Tripadvisor</a>
+            <svg class="home__ornament" width="100%" height="100%" aria-hidden="true">
+              <rect width="100%" height="100%" fill="url(#orn-gold)" opacity="0.22" />
+            </svg>
+            <h3>{{ t.reviews.title }}</h3>
+            <p>{{ t.reviews.note }}</p>
+            <a :href="TRIPADVISOR_URL" target="_blank" rel="noopener" class="home-btn home-btn--gold">{{ t.reviews.open }}</a>
           </div>
         </div>
       </section>
 
       <section id="faq" class="home__container home-section">
-        <h2>{{ v3.faqTitle }}</h2>
+        <h2>{{ t.faqTitle }}</h2>
         <div class="home-terms">
-          <div v-for="item in v3.faq" :key="item.q" class="home-terms__item">
+          <div v-for="item in t.faq" :key="item.q" class="home-terms__item">
             <h3>{{ item.q }}</h3>
             <p>{{ item.a }}</p>
           </div>
@@ -102,32 +105,14 @@ import { useHomeLang, useHomeVehicles } from '@/composables/useHome';
 import HomeCars from '@/components/home/HomeCars.vue';
 import HomeFooter from '@/components/home/HomeFooter.vue';
 import HomeHeader from '@/components/home/HomeHeader.vue';
-import { HOME_V2_TEXTS } from '@/const/home-v2-texts';
-import { HOME_V3_TEXTS } from '@/const/home-v3-texts';
 
 const TRIPADVISOR_URL = 'https://www.tripadvisor.ru/Attraction_Review-g293948-d33095352-Reviews-Iron_Horse_Asia-Bishkek.html';
-// Пересказ, а не цитаты: тексты отзывов принадлежат авторам
-const REVIEWS = [
-  {
-    author: 'Stan T., сентябрь 2026',
-    car: 'Toyota 4Runner',
-    photo: '/clients/toyota-4runner.jpg',
-    text: 'Три недели путешествовал по Кыргызстану на 4Runner с палаткой на крыше. Доволен состоянием машины и общением с командой, хотя походного снаряжения хотелось бы больше.',
-  },
-  {
-    author: 'Mizzy K., сентябрь 2026',
-    car: 'Toyota Land Cruiser 200',
-    photo: '/clients/toyota-land-cruiser-200.jpg',
-    text: 'Ездили с друзьями по грунтовым дорогам южного берега озера. Полный привод справился, а машину выдали чистой и исправной.',
-  },
+const REVIEW_CARS = [
+  { name: 'Toyota 4Runner', photo: '/clients/toyota-4runner.jpg' },
+  { name: 'Toyota Land Cruiser 200', photo: '/clients/toyota-land-cruiser-200.jpg' },
 ];
 
-// Точная копия макета: только русский, без переключателя языков
-const { lang, t } = useHomeLang();
-lang.value = 'ru';
-const v2 = HOME_V2_TEXTS.ru;
-const v3 = HOME_V3_TEXTS.ru;
-
+const { t } = useHomeLang();
 const { vehicles } = useHomeVehicles(3);
 </script>
 
@@ -157,16 +142,30 @@ const { vehicles } = useHomeVehicles(3);
 }
 
 .v1-tripadvisor {
+  position: relative;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
   justify-content: center;
-  gap: 16px;
-  padding: 28px;
+  gap: 18px;
+  padding: 48px 36px;
   background: #0b2f63;
+  border-top: 8px solid #e2b33c;
   color: #fff;
+  text-align: center;
 
-  h3 { font-size: 26px; line-height: 1.3; }
-  p { margin: 0; font-size: 18px; }
+  // Золотая рамка внутри карточки
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 12px;
+    border: 2px solid #e2b33c;
+    pointer-events: none;
+  }
+
+  > :not(svg) { position: relative; }
+  h3 { font: 600 40px/1.2 Oswald, sans-serif; text-transform: uppercase; }
+  p { margin: 0; font-size: 18px; color: #e2b33c; }
+  .home-btn { align-self: stretch; margin-top: 14px; }
 }
 </style>

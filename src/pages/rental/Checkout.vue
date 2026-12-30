@@ -1,20 +1,28 @@
 <template>
-  <div class="checkout-page">
-    <!-- Header -->
-    <div class="checkout-hero mb-6">
-      <v-container>
-        <div class="d-flex align-center ga-3 mb-2">
-          <v-btn icon="mdi-arrow-left" variant="text" color="white" @click="goBack" />
-          <v-icon color="primary" size="32">mdi-car-sports</v-icon>
-          <h1 class="text-h5 font-weight-bold">Checkout</h1>
-        </div>
-        <p class="text-body-2 text-medium-emphasis">Complete your booking in a few steps</p>
-      </v-container>
+  <v-theme-provider theme="ironhorse">
+  <div class="home rental v-theme--ironhorse">
+    <HomeHeader :nav="['cars', 'tours', 'foreigners', 'contacts']" ornament hide-langs subpage />
+
+    <div class="rental-hero">
+      <div class="home__container">
+        <a href="/vehicles" class="rental-hero__back" @click.prevent="goBack">← Back to catalog</a>
+        <h1>Checkout</h1>
+        <p>Complete your booking in a few steps</p>
+      </div>
     </div>
+
+    <svg class="home-border" width="100%" height="40" aria-hidden="true">
+      <rect width="100%" height="40" fill="url(#orn-border)" />
+    </svg>
+
+    <div class="home-body">
+      <svg class="home__ornament" width="100%" height="100%" aria-hidden="true">
+        <rect width="100%" height="100%" fill="url(#orn-blue)" opacity="0.09" />
+      </svg>
 
     <v-container>
       <v-dialog v-model="bookingStore.submitted" persistent max-width="700">
-        <v-card rounded="xl" class="pa-4 text-center">
+        <v-card rounded="0" class="pa-4 text-center">
           <v-card-text class="pa-10">
             <div class="success-icon-wrapper mb-5">
               <v-icon size="72" color="success">mdi-check-circle</v-icon>
@@ -26,7 +34,7 @@
 
             <v-alert
               v-if="bookingStore.personalInfo.email"
-              type="success" variant="tonal" rounded="lg" class="text-left mb-4" density="compact"
+              type="success" variant="tonal" rounded="0" class="text-left mb-4" density="compact"
             >
               <div class="text-body-1 text-black">
                 A confirmation email has been sent to
@@ -35,7 +43,7 @@
               </div>
             </v-alert>
 
-            <v-card variant="tonal" color="grey-lighten-3" rounded="lg" class="pa-4 text-left mb-5">
+            <v-card variant="tonal" color="grey-lighten-3" rounded="0" class="pa-4 text-left mb-5">
               <div class="text-body-2 text-black mb-3 font-weight-bold text-uppercase">
                 What happens next?
               </div>
@@ -58,7 +66,7 @@
               </div>
             </v-card>
 
-            <v-btn color="primary" rounded="lg" size="x-large" block class="mt-4" @click="goToVehicles">
+            <v-btn color="primary" rounded="0" size="x-large" block class="mt-4" @click="goToVehicles">
               <v-icon start>mdi-car-multiple</v-icon>
               Back to Catalog
             </v-btn>
@@ -69,10 +77,10 @@
 
       <!-- ─── Confirmation Dialog ─── -->
       <v-dialog v-model="confirmDialog" max-width="700" persistent>
-        <v-card rounded="xl" class="pa-4 text-center">
+        <v-card rounded="0" class="pa-4 text-center">
           <v-card-text class="pa-10">
             <div class="d-flex align-center ga-3 mb-4">
-              <v-avatar color="warning" variant="tonal" size="48" rounded="lg">
+              <v-avatar color="warning" variant="tonal" size="48" rounded="0">
                 <v-icon size="26">mdi-alert-circle-outline</v-icon>
               </v-avatar>
               <div>
@@ -81,12 +89,12 @@
               </div>
             </div>
 
-            <v-alert type="info" variant="tonal" rounded="lg" class="mb-4" density="compact">
+            <v-alert type="info" variant="tonal" rounded="0" class="mb-4" density="compact">
               Please check your contact information. We will get back to you shortly to confirm your booking.
             </v-alert>
 
             <!-- Summary -->
-            <div class="confirm-summary pa-3 rounded-lg mb-4">
+            <div class="confirm-summary pa-3 mb-4">
               <div class="d-flex justify-space-between mb-1">
                 <span class="text-body-2 text-black mb-3 font-weight-bold text-uppercase">Name</span>
                 <span class="text-body-1 text-black mb-3 font-weight-medium">{{ bookingStore.personalInfo.fullName }}</span>
@@ -100,7 +108,7 @@
                 <span class="text-body-1 text-black mb-3 font-weight-medium">{{ bookingStore.personalInfo.phone }}</span>
               </div>
               <v-divider class="my-2" />
-              <div class="d-flex justify-space-between align-center mt-2 total-box pa-3 rounded-lg">
+              <div class="d-flex justify-space-between align-center mt-2 total-box pa-3">
                 <span class="text-body-2 text-black mb-3 font-weight-bold text-uppercase">Total</span>
                 <span class="text-h6 font-weight-bold text-primary">${{ bookingStore.totalAmount }}</span>
               </div>
@@ -109,7 +117,7 @@
           <v-card-actions class="px-6 pb-5 pt-0 d-flex ga-3">
             <v-btn
               variant="tonal"
-              rounded="lg"
+              rounded="0"
               flex="1"
               size="x-large"
               @click="confirmDialog = false"
@@ -119,7 +127,7 @@
             <v-btn
               color="primary"
               variant="flat"
-              rounded="lg"
+              rounded="0"
               flex="1"
               size="x-large"
               :loading="bookingStore.submitting"
@@ -134,7 +142,7 @@
       <!-- No vehicle selected -->
       <v-card
         v-if="!bookingStore.selectedVehicle"
-        rounded="xl"
+        rounded="0"
         elevation="0"
         class="pa-12 text-center"
       >
@@ -143,7 +151,7 @@
         <p class="text-body-2 text-medium-emphasis mb-4">
           Please select a vehicle from the catalog first.
         </p>
-        <v-btn color="primary" rounded="lg" @click="goToVehicles">
+        <v-btn color="primary" rounded="0" @click="goToVehicles">
           Browse Vehicles
         </v-btn>
       </v-card>
@@ -153,7 +161,7 @@
         <!-- Left Column: Form -->
         <v-col cols="12" md="7" lg="8">
           <!-- Step 1: Booking Details -->
-          <v-card elevation="0" rounded="xl" class="mb-4 checkout-card">
+          <v-card elevation="0" rounded="0" class="mb-4 checkout-card">
             <v-card-title class="d-flex align-center ga-3 pa-5 pb-3">
               <v-avatar color="primary" size="32">
                 <span class="text-body-2 font-weight-bold text-white">1</span>
@@ -172,7 +180,7 @@
                     prepend-inner-icon="mdi-map-marker"
                     variant="outlined"
                     density="comfortable"
-                    rounded="lg"
+                    rounded="0"
                     :rules="[rules.requiredSelect]"
                     placeholder="Search location..."
                     persistent-placeholder
@@ -196,7 +204,7 @@
                     prepend-inner-icon="mdi-map-marker-check"
                     variant="outlined"
                     density="comfortable"
-                    rounded="lg"
+                    rounded="0"
                     :rules="[rules.requiredSelect]"
                     placeholder="Search location..."
                     persistent-placeholder
@@ -216,7 +224,7 @@
                   prepend-inner-icon="mdi-calendar-arrow-right"
                   variant="outlined"
                   density="comfortable"
-                  rounded="lg"
+                  rounded="0"
                   type="date"
                   :min="minPickupDate"
                   :rules="[rules.required]"
@@ -230,7 +238,7 @@
                     prepend-inner-icon="mdi-clock-outline"
                     variant="outlined"
                     density="comfortable"
-                    rounded="lg"
+                    rounded="0"
                     type="time"
                     persistent-placeholder
                   />
@@ -242,7 +250,7 @@
                     prepend-inner-icon="mdi-calendar-arrow-left"
                     variant="outlined"
                     density="comfortable"
-                    rounded="lg"
+                    rounded="0"
                     type="date"
                     :min="minDropoffDate"
                     :rules="[rules.required]"
@@ -256,7 +264,7 @@
                     prepend-inner-icon="mdi-clock-outline"
                     variant="outlined"
                     density="comfortable"
-                    rounded="lg"
+                    rounded="0"
                     type="time"
                     persistent-placeholder
                   />
@@ -265,7 +273,7 @@
           </v-card>
 
           <!-- Step 2: Personal Information -->
-          <v-card elevation="0" rounded="xl" class="mb-4 checkout-card">
+          <v-card elevation="0" rounded="0" class="mb-4 checkout-card">
             <v-card-title class="d-flex align-center ga-3 pa-5 pb-3">
               <v-avatar color="primary" size="32">
                 <span class="text-body-2 font-weight-bold text-white">2</span>
@@ -281,7 +289,7 @@
                     prepend-inner-icon="mdi-account"
                     variant="outlined"
                     density="comfortable"
-                    rounded="lg"
+                    rounded="0"
                     :rules="[rules.required, rules.minLength(2)]"
                     placeholder="John Doe"
                     persistent-placeholder
@@ -294,7 +302,7 @@
                     prepend-inner-icon="mdi-email-outline"
                     variant="outlined"
                     density="comfortable"
-                    rounded="lg"
+                    rounded="0"
                     :rules="[rules.emailOrPhone]"
                     placeholder="john@example.com"
                     type="email"
@@ -308,7 +316,7 @@
                     prepend-inner-icon="mdi-phone"
                     variant="outlined"
                     density="comfortable"
-                    rounded="lg"
+                    rounded="0"
                     :rules="[rules.phoneOrEmail]"
                     placeholder="+1 (555) 123-4567"
                     persistent-placeholder
@@ -321,7 +329,7 @@
                     prepend-inner-icon="mdi-text-box-outline"
                     variant="outlined"
                     density="comfortable"
-                    rounded="lg"
+                    rounded="0"
                     placeholder="Special requests, notes, etc."
                     persistent-placeholder
                     rows="3"
@@ -334,7 +342,7 @@
           </v-card>
 
           <!-- Step 3: Additional Options -->
-          <v-card elevation="0" rounded="xl" class="mb-4 checkout-card">
+          <v-card elevation="0" rounded="0" class="mb-4 checkout-card">
             <v-card-title class="d-flex align-center ga-3 pa-5 pb-3">
               <v-avatar color="primary" size="32">
                 <span class="text-body-2 font-weight-bold text-white">3</span>
@@ -362,7 +370,7 @@
                     <v-card
                       :class="['addon-card', { 'addon-card--selected': addon.selected, 'addon-card--unavailable': addon.maxQuantity === 0 }]"
                       elevation="0"
-                      rounded="xl"
+                      rounded="0"
                     >
                       <v-card-text class="pa-4 text-center">
                         <v-icon
@@ -430,7 +438,7 @@
           </v-card>
 
           <!-- Step 4: Documents -->
-          <v-card elevation="0" rounded="xl" class="mb-4 checkout-card">
+          <v-card elevation="0" rounded="0" class="mb-4 checkout-card">
             <v-card-title class="d-flex align-center ga-3 pa-5 pb-3">
               <v-avatar color="primary" size="32">
                 <span class="text-body-2 font-weight-bold text-white">4</span>
@@ -439,7 +447,7 @@
               <v-chip size="x-small" color="info" variant="tonal" class="ml-2">Optional</v-chip>
             </v-card-title>
             <v-card-text class="pa-5 pt-0">
-              <v-alert type="info" variant="tonal" density="compact" rounded="lg" class="mb-4">
+              <v-alert type="info" variant="tonal" density="compact" rounded="0" class="mb-4">
                 Upload passport and driver's license for faster verification. You can also send them later.
               </v-alert>
 
@@ -450,7 +458,7 @@
                   <v-chip v-if="localFiles[docType.value]" size="x-small" color="success" variant="tonal">Ready</v-chip>
                 </div>
 
-                <div v-if="localFiles[docType.value]" class="d-flex align-center ga-2 pa-2 rounded-lg" style="background: rgba(0,0,0,0.03)">
+                <div v-if="localFiles[docType.value]" class="d-flex align-center ga-2 pa-2" style="background: rgba(0,0,0,0.03)">
                   <v-icon size="20" color="blue">mdi-file-image</v-icon>
                   <span class="text-body-2 flex-grow-1 text-truncate">{{ localFiles[docType.value]!.name }}</span>
                   <v-btn icon size="x-small" variant="text" @click="previewLocal(docType.value)">
@@ -463,7 +471,7 @@
 
                 <div
                   v-else
-                  class="upload-zone pa-6 text-center rounded-xl"
+                  class="upload-zone pa-6 text-center"
                   @dragover.prevent="dragOver = docType.value"
                   @dragleave="dragOver = null"
                   @drop.prevent="onLocalDrop($event, docType.value)"
@@ -472,7 +480,7 @@
                 >
                   <v-icon size="36" color="grey-lighten-1" class="mb-2">mdi-cloud-upload-outline</v-icon>
                   <p class="text-body-2 text-medium-emphasis mb-2">Drag & drop or click to upload</p>
-                  <v-btn size="small" variant="tonal" color="primary" rounded="lg" @click.stop="pickLocalFile(docType.value)">
+                  <v-btn size="small" variant="tonal" color="primary" rounded="0" @click.stop="pickLocalFile(docType.value)">
                     Choose File
                   </v-btn>
                   <p class="text-caption text-medium-emphasis mt-2">JPG, PNG, PDF — max 10MB</p>
@@ -483,7 +491,7 @@
 
               <!-- Local preview dialog -->
               <v-dialog v-model="localPreviewDialog" max-width="800">
-                <v-card rounded="xl">
+                <v-card rounded="0">
                   <v-card-title class="d-flex justify-space-between align-center">
                     <span>Preview</span>
                     <v-btn icon variant="text" @click="localPreviewDialog = false"><v-icon>mdi-close</v-icon></v-btn>
@@ -502,7 +510,7 @@
           </v-card>
 
           <!-- Step 5: Payment Method (commented out) -->
-          <!--          <v-card elevation="0" rounded="xl" class="mb-4 checkout-card">-->
+          <!--          <v-card elevation="0" rounded="0" class="mb-4 checkout-card">-->
           <!--            ...-->
           <!--          </v-card>-->
         </v-col>
@@ -510,12 +518,13 @@
         <!-- Right Column: Summary -->
         <v-col cols="12" md="5" lg="4">
           <div class="summary-sticky">
-            <v-card elevation="0" rounded="xl" class="checkout-card overflow-hidden">
+            <v-card elevation="0" rounded="0" class="checkout-card overflow-hidden">
 
               <!-- ═══════════════════════════════════════════ -->
               <!--                IMAGE CAROUSEL               -->
               <!-- ═══════════════════════════════════════════ -->
               <CarImageCarousel
+                v-if="vehicleImages.length"
                 :images="vehicleImages"
                 :alt="`${bookingStore.selectedVehicle!.brand} ${bookingStore.selectedVehicle!.model}`"
                 :height="240"
@@ -638,7 +647,7 @@
                   type="info"
                   variant="tonal"
                   density="compact"
-                  rounded="lg"
+                  rounded="0"
                   class="mb-2"
                 >
                   Please fill in pick-up and drop-off locations
@@ -648,7 +657,7 @@
                   type="info"
                   variant="tonal"
                   density="compact"
-                  rounded="lg"
+                  rounded="0"
                   class="mb-2"
                 >
                   Please complete personal information
@@ -658,7 +667,7 @@
                   type="info"
                   variant="tonal"
                   density="compact"
-                  rounded="lg"
+                  rounded="0"
                   class="mb-2"
                 >
                   Please upload passport and driver's license
@@ -666,9 +675,9 @@
 
                 <v-btn
                   block
-                  color="primary"
+                  color="accent"
                   size="x-large"
-                  rounded="lg"
+                  rounded="0"
                   elevation="0"
                   class="mt-2 confirm-btn"
                   :disabled="!bookingStore.canSubmit || !documentsReady"
@@ -682,8 +691,12 @@
           </div>
         </v-col>
       </v-row>
-    </v-container><RentalFooter />
+    </v-container>
+    </div>
+
+    <HomeFooter />
   </div>
+  </v-theme-provider>
 </template>
 
 <script setup lang="ts">
@@ -691,7 +704,8 @@ import { ref, computed, watch, onMounted, onBeforeUnmount } from 'vue';
 import { useRouter, useRoute } from 'vue-router';
 import { useBookingStore } from '@/stores/booking';
 import type { AddonOption } from '@/stores/booking';
-import RentalFooter from '@/components/rental/RentalFooter.vue';
+import HomeFooter from '@/components/home/HomeFooter.vue';
+import HomeHeader from '@/components/home/HomeHeader.vue';
 import CarImageCarousel from '@/components/rental/CarImageCarousel.vue';
 import api, { BASE_URL } from '@/axios/api';
 
@@ -877,26 +891,9 @@ onBeforeUnmount(() => {
 });
 </script>
 
+<style lang="scss" src="@/styles/home.scss"></style>
+<style lang="scss" src="@/styles/rental.scss"></style>
 <style scoped>
-.checkout-page {
-  background: #f8f7fc;
-  min-height: 100vh;
-}
-
-.checkout-hero {
-  background: linear-gradient(135deg, #311b92 0%, #4527a0 50%, #283593 100%);
-  padding: 24px 0 20px;
-  color: white;
-}
-
-.checkout-hero p {
-  color: rgba(255, 255, 255, 0.7) !important;
-}
-
-.checkout-card {
-  border: 1px solid rgba(0, 0, 0, 0.06);
-}
-
 .summary-sticky {
   position: sticky;
   top: 80px;
@@ -913,13 +910,13 @@ onBeforeUnmount(() => {
 }
 
 .addon-card:hover {
-  border-color: rgba(103, 58, 183, 0.3);
+  border-color: rgba(11, 47, 99, 0.3);
   transform: translateY(-2px);
 }
 
 .addon-card--selected {
-  border-color: #673ab7;
-  background: rgba(103, 58, 183, 0.04);
+  border-color: #0b2f63;
+  background: rgba(11, 47, 99, 0.04);
 }
 
 .addon-card--unavailable {
@@ -935,18 +932,27 @@ onBeforeUnmount(() => {
 }
 
 .payment-option:hover {
-  border-color: rgba(103, 58, 183, 0.3);
+  border-color: rgba(11, 47, 99, 0.3);
 }
 
 .payment-option--selected {
-  border-color: #673ab7;
-  background: rgba(103, 58, 183, 0.04);
+  border-color: #0b2f63;
+  background: rgba(11, 47, 99, 0.04);
 }
 
 .confirm-btn {
   text-transform: none;
-  font-weight: 700;
-  letter-spacing: 0.5px;
+  padding: 0 8px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.confirm-btn.v-btn--disabled {
+  opacity: 0.5;
+
+  :deep(.v-btn__overlay) {
+    opacity: 0;
+  }
 }
 
 .confirm-summary {
@@ -983,7 +989,7 @@ onBeforeUnmount(() => {
 
 .upload-zone:hover,
 .upload-zone--active {
-  border-color: #673ab7;
-  background: rgba(103, 58, 183, 0.04);
+  border-color: #0b2f63;
+  background: rgba(11, 47, 99, 0.04);
 }
 </style>

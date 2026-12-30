@@ -6,14 +6,16 @@
       'vehicle-card--unavailable': vehicle.status === 'unavailable',
     }"
     elevation="0"
-    rounded="xl"
+    rounded="0"
     hover
     @click="handleClick"
   >
     <!-- Image -->
     <div class="vehicle-card__image-wrapper">
+      <div v-if="!vehicle.images?.[0]" class="vehicle-card__no-photo">Photo coming soon</div>
       <v-img
-        :src="vehicle.images?.[0] || ''"
+        v-else
+        :src="vehicle.images[0]"
         :alt="`${vehicle.brand} ${vehicle.model}`"
         height="200"
         cover
@@ -52,14 +54,14 @@
           <span class="text-caption text-medium-emphasis">
             {{ vehicle.minPricePerDay ? 'Starting from' : 'Per day' }}
           </span>
-          <div class="text-h6 font-weight-bold text-primary">
+          <div class="vehicle-card__price text-h6 font-weight-bold">
             ${{ vehicle.minPricePerDay || vehicle.pricePerDay }}<span class="text-caption font-weight-regular">/day</span>
           </div>
         </div>
         <v-btn
           color="primary"
-          variant="tonal"
-          rounded="lg"
+          variant="flat"
+          rounded="0"
           size="small"
           :disabled="vehicle.status !== 'available'"
           @click.stop="handleClick"
@@ -100,16 +102,20 @@ function handleClick() {
 
 <style scoped>
 .vehicle-card {
-  border: 1px solid rgba(0, 0, 0, 0.06);
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 8px 8px 0 #e2b33c !important;
+  transition: transform 0.2s;
   cursor: pointer;
   overflow: hidden;
 }
 
 .vehicle-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 12px 40px rgba(103, 58, 183, 0.15) !important;
-  border-color: rgba(103, 58, 183, 0.2);
+}
+
+.vehicle-card__price {
+  padding: 0 10px;
+  background: #e2b33c;
+  color: #0b2f63;
 }
 
 .vehicle-card--booked,
@@ -121,12 +127,20 @@ function handleClick() {
 .vehicle-card--booked:hover,
 .vehicle-card--unavailable:hover {
   transform: none;
-  box-shadow: none !important;
 }
 
 .vehicle-card__image-wrapper {
   position: relative;
   overflow: hidden;
+}
+
+.vehicle-card__no-photo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 200px;
+  background: #e8edf5;
+  color: #3c4658;
 }
 
 .vehicle-card__image {

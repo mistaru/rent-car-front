@@ -410,17 +410,6 @@ $gold: #e2b33c;
   }
 }
 
-.home-facts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px 40px;
-  padding-top: 24px;
-  padding-bottom: 24px;
-  list-style: none;
-  font-weight: 600;
-  color: $blue;
-}
-
 // Как в исходном макете
 .home--original {
   .home-header .home-btn {

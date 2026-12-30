@@ -1,5 +1,5 @@
 <template>
-  <v-card class="filter-panel" elevation="1" rounded="xl">
+  <v-card class="filter-panel" elevation="1" rounded="0">
     <v-card-title class="text-subtitle-1 font-weight-bold pa-4 pb-2">
       <v-icon start color="primary">mdi-filter-variant</v-icon>
       Filters
@@ -19,7 +19,7 @@
           label="All Classes"
           variant="outlined"
           density="comfortable"
-          rounded="lg"
+          rounded="0"
           clearable
           hide-details
         />
@@ -68,7 +68,7 @@
           label="All"
           variant="outlined"
           density="comfortable"
-          rounded="lg"
+          rounded="0"
           clearable
           hide-details
         />
@@ -82,7 +82,7 @@
         block
         color="primary"
         variant="elevated"
-        rounded="lg"
+        rounded="0"
         elevation="0"
         @click="vehicleStore.applyFilters()"
       >
@@ -92,7 +92,7 @@
       <v-btn
         block
         variant="outlined"
-        rounded="lg"
+        rounded="0"
         color="grey"
         @click="vehicleStore.resetFilters()"
       >
@@ -120,6 +120,5 @@ onMounted(() => {
   top: 100px;
   max-height: calc(100vh - 110px);
   overflow-y: auto;
-  border: 1px solid rgba(103, 58, 183, 0.08);
 }
 </style>

@@ -15,32 +15,9 @@ const staticRoutes: RouteRecordRaw[] = [
     meta: { public: true },
   },
   {
-    path: '/ironhourse/v2',
-    alias: '/ironhorse/v2',
-    name: 'IronHorseV2',
-    component: () => import('@/pages/home/HomeV2.vue'),
-    meta: { public: true },
-  },
-  {
-    path: '/ironhourse/v3',
-    alias: '/ironhorse/v3',
-    name: 'IronHorseV3',
-    component: () => import('@/pages/home/HomeV3.vue'),
-    meta: { public: true },
-  },
-  {
-    path: '/ironhourse/v4',
-    alias: '/ironhorse/v4',
-    name: 'IronHorseV4',
-    component: () => import('@/pages/home/HomeV4.vue'),
-    meta: { public: true },
-  },
-  {
-    path: '/ironhourse/v55',
-    alias: '/ironhorse/v55',
-    name: 'IronHorseV55',
-    component: () => import('@/pages/home/HomeV55.vue'),
-    meta: { public: true },
+    // Остальные версии удалены, но ссылки на них есть у клиента
+    path: '/:site(ironhourse|ironhorse)/:version(v\\d+)',
+    redirect: '/ironhourse/v1',
   },
   {
     path: '/home',

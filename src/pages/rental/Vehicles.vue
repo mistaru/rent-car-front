@@ -1,17 +1,23 @@
 <template>
-  <div class="vehicles-page">
-    <!-- Hero Header -->
-    <div class="vehicles-hero mb-6">
-      <v-container>
-        <div class="d-flex align-center ga-3 mb-2">
-          <v-icon color="primary" size="36">mdi-car-sports</v-icon>
-          <h1 class="text-h4 font-weight-bold">Car Rental</h1>
-        </div>
-        <p class="text-body-1 text-medium-emphasis">
-          Car rental — explore our exclusive fleet
-        </p>
-      </v-container>
+  <v-theme-provider theme="ironhorse">
+  <div class="home rental v-theme--ironhorse">
+    <HomeHeader :nav="['cars', 'tours', 'foreigners', 'contacts']" ornament hide-langs subpage />
+
+    <div class="rental-hero">
+      <div class="home__container">
+        <h1>Car Rental</h1>
+        <p>Car rental — explore our exclusive fleet</p>
+      </div>
     </div>
+
+    <svg class="home-border" width="100%" height="40" aria-hidden="true">
+      <rect width="100%" height="40" fill="url(#orn-border)" />
+    </svg>
+
+    <div class="home-body">
+      <svg class="home__ornament" width="100%" height="100%" aria-hidden="true">
+        <rect width="100%" height="100%" fill="url(#orn-blue)" opacity="0.09" />
+      </svg>
 
     <div class="search-bar-sticky">
       <v-container fluid class="px-6 py-0">
@@ -39,7 +45,7 @@
             v-else-if="vehicleStore.error"
             type="error"
             variant="tonal"
-            rounded="xl"
+            rounded="0"
             class="mb-6"
           >
             {{ vehicleStore.error }}
@@ -49,7 +55,7 @@
           <v-card
             v-else-if="vehicleStore.vehicles.length === 0"
             elevation="0"
-            rounded="xl"
+            rounded="0"
             class="pa-12 text-center"
           >
             <v-icon size="64" color="grey-lighten-1" class="mb-4">mdi-car-off</v-icon>
@@ -57,7 +63,7 @@
             <p class="text-body-2 text-medium-emphasis mb-4">
               Try adjusting your filters or search criteria
             </p>
-            <v-btn color="primary" variant="tonal" rounded="lg" @click="vehicleStore.resetFilters()">
+            <v-btn color="primary" variant="tonal" rounded="0" @click="vehicleStore.resetFilters()">
               Reset Filters
             </v-btn>
           </v-card>
@@ -74,7 +80,7 @@
 
             <v-row>
               <v-col
-                v-for="vehicle in vehicleStore.vehicles"
+                v-for="vehicle in vehicles"
                 :key="vehicle.id"
                 cols="12"
                 sm="6"
@@ -90,7 +96,7 @@
               <v-btn
                 color="primary"
                 variant="outlined"
-                rounded="lg"
+                rounded="0"
                 size="large"
                 @click="vehicleStore.nextPage()"
               >
@@ -103,55 +109,51 @@
       </v-row>
     </v-container>
 
-    <!-- Footer -->
-    <RentalFooter />
+    </div>
+
+    <HomeFooter />
   </div>
+  </v-theme-provider>
 </template>
 
 <script setup lang="ts">
-import { onMounted } from 'vue';
+import { computed, onMounted } from 'vue';
+import { withDemoPhotos } from '@/composables/useHome';
 import { useVehicleStore } from '@/stores/vehicles';
 import SearchBar from '@/components/rental/SearchBar.vue';
 import FilterPanel from '@/components/rental/FilterPanel.vue';
 import VehicleCard from '@/components/rental/VehicleCard.vue';
-import RentalFooter from '@/components/rental/RentalFooter.vue';
+import HomeFooter from '@/components/home/HomeFooter.vue';
+import HomeHeader from '@/components/home/HomeHeader.vue';
 
 const vehicleStore = useVehicleStore();
+const vehicles = computed(() => withDemoPhotos(vehicleStore.vehicles));
 
 onMounted(() => {
   vehicleStore.fetchVehicles();
 });
 </script>
 
+<style lang="scss" src="@/styles/home.scss"></style>
+<style lang="scss" src="@/styles/rental.scss"></style>
 <style scoped>
-.vehicles-page {
-  background: #f8f7fc;
-  min-height: 100vh;
-}
-
-.vehicles-hero {
-  background: linear-gradient(135deg, #311b92 0%, #4527a0 50%, #283593 100%);
-  padding: 32px 0 28px;
-  color: white;
-}
-
-.vehicles-hero p {
-  color: rgba(255, 255, 255, 0.7) !important;
-}
-
 .search-bar-sticky {
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  background: #f8f7fc;
+  position: relative;
   padding: 12px 0;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
 }
 
-.filter-col {
-  align-self: flex-start;
-  position: sticky;
-  top: 90px;
-  z-index: 5;
+@media (min-width: 960px) {
+  .search-bar-sticky {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+
+  .filter-col {
+    align-self: flex-start;
+    position: sticky;
+    top: 90px;
+    z-index: 5;
+  }
 }
 </style>

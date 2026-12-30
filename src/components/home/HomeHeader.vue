@@ -37,9 +37,12 @@
         <rect width="100%" height="100%" fill="url(#orn-gold)" opacity="0.13" />
       </svg>
       <div class="home__container home-header__inner">
-        <img class="home-logo" src="@/assets/iron-horse-logo-header.png" alt="Iron Horse Asia">
+        <router-link to="/"><img class="home-logo" src="@/assets/iron-horse-logo-header.png" alt="Iron Horse Asia"></router-link>
         <nav class="home-nav">
-          <a v-for="id in nav" :key="id" :href="`#${id}`">{{ t.nav[id] }}</a>
+          <template v-for="id in nav" :key="id">
+            <router-link v-if="subpage" :to="{ path: '/', hash: `#${id}` }">{{ t.nav[id] }}</router-link>
+            <a v-else :href="`#${id}`">{{ t.nav[id] }}</a>
+          </template>
         </nav>
         <div v-if="!hideLangs" class="home-langs">
           <button
@@ -66,6 +69,8 @@ defineProps<{
   nav: HomeNavId[];
   ornament?: boolean;
   hideLangs?: boolean;
+  // Разделы меню находятся на главной, а не на этой странице
+  subpage?: boolean;
 }>();
 
 const { lang, t, setLang } = useHomeLang();
