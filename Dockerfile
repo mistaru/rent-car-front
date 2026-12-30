@@ -9,6 +9,10 @@ FROM nginx:stable-alpine as production-stage
 COPY --from=build-stage /app/dist /usr/share/nginx/html
 RUN echo 'server { \
     listen 80; \
+    location = /index.html { \
+        root /usr/share/nginx/html; \
+        add_header Cache-Control "no-cache"; \
+    } \
     location / { \
         root /usr/share/nginx/html; \
         index index.html index.htm; \
