@@ -41,6 +41,7 @@
       <section id="cars" class="home__container home-section">
         <h2>{{ t.carsTitle }}</h2>
         <HomeCars :vehicles="vehicles" />
+        <router-link to="/vehicles" class="home-btn home-btn--gold home-btn--lg home-section__more">{{ t.pickCar }}</router-link>
       </section>
 
       <section id="about" class="home__container home-section">
