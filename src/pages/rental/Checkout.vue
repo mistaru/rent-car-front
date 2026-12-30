@@ -59,9 +59,9 @@
                 <v-icon size="16" color="success">mdi-whatsapp</v-icon>
                 <span class="text-body-1 text-black">
             {{ r.questions }}<br>
-            <a href="mailto:admin@ironhorseasia.com" class="text-primary">admin@ironhorseasia.com</a>
+            <a href="mailto:travel@ironhorseasia.com" class="text-primary">travel@ironhorseasia.com</a>
             &nbsp;·&nbsp;
-            <a href="https://wa.me/996500000123" target="_blank" class="text-primary">+996 500 000 123</a>
+            <a href="https://wa.me/996222472222" target="_blank" class="text-primary">+996 222 472 222</a>
           </span>
               </div>
             </v-card>
