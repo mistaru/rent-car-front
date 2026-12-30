@@ -16,8 +16,8 @@
     <div class="home__container home-footer__inner">
       <img class="home-logo home-logo--footer" src="@/assets/iron-horse-logo.png" alt="Iron Horse Asia">
       <div class="home-footer__contacts">
-        <a :href="WHATSAPP_URL" target="_blank" rel="noopener">+996 222 472 222</a><br>
-        <a href="https://wa.me/996509550089" target="_blank" rel="noopener">+996 509 550 089</a><br>
+        <a :href="WHATSAPP_URL" target="_blank" rel="noopener"><i class="mdi mdi-whatsapp" aria-hidden="true" /> +996 222 472 222</a><br>
+        <a href="https://wa.me/996509550089" target="_blank" rel="noopener"><i class="mdi mdi-whatsapp" aria-hidden="true" /> +996 509 550 089</a><br>
         <a href="mailto:travel@ironhorseasia.com">travel@ironhorseasia.com</a><br>
         {{ t.address }}
       </div>
