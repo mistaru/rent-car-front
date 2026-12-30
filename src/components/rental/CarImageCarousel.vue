@@ -24,7 +24,7 @@
             <template #error>
               <div class="car-carousel__fallback d-flex flex-column align-center justify-center">
                 <v-icon size="48" color="grey-lighten-2">mdi-car-outline</v-icon>
-                <span class="text-caption text-grey mt-2">No image available</span>
+                <span class="text-caption text-grey mt-2">{{ t.noPhoto }}</span>
               </div>
             </template>
             <div class="car-carousel__gradient" />
@@ -74,6 +74,9 @@
 
 <script setup lang="ts">
 import { ref, computed, onMounted, onBeforeUnmount } from 'vue';
+import { useHomeLang } from '@/composables/useHome';
+
+const { t } = useHomeLang();
 
 const props = withDefaults(defineProps<{
   images: string[];
