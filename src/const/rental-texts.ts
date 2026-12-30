@@ -319,6 +319,7 @@ export const BACKEND_NAMES: Record<string, Record<HomeLang, string>> = {
   Economy: { ru: 'Эконом', en: 'Economy', kg: 'Эконом' },
   Comfort: { ru: 'Комфорт', en: 'Comfort', kg: 'Комфорт' },
   Business: { ru: 'Бизнес', en: 'Business', kg: 'Бизнес' },
+  Premium: { ru: 'Премиум', en: 'Premium', kg: 'Премиум' },
   'Economy Sedan': { ru: 'Седан эконом', en: 'Economy Sedan', kg: 'Эконом седан' },
   'Standard Sedan': { ru: 'Седан стандарт', en: 'Standard Sedan', kg: 'Стандарт седан' },
   'Premium Sedan': { ru: 'Седан премиум', en: 'Premium Sedan', kg: 'Премиум седан' },
