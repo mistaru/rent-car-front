@@ -51,7 +51,7 @@
             </template>
           </v-autocomplete>
         </v-col>
-        <v-col cols="7" sm="6" md="3">
+        <v-col cols="12" sm="6" md="3">
           <RentalDateField
             v-model="vehicleStore.searchParams.pickupDate"
             :label="r.pickupDate"
@@ -59,10 +59,10 @@
             @picked="onPickupPicked"
           />
         </v-col>
-        <v-col cols="5" sm="6" md="2">
+        <v-col cols="12" sm="6" md="2">
           <RentalTimeField v-model="vehicleStore.searchParams.pickupTime" :label="r.pickupTime" hide-details />
         </v-col>
-        <v-col cols="7" sm="6" md="3">
+        <v-col cols="12" sm="6" md="3">
           <RentalDateField
             ref="dropoffField"
             v-model="vehicleStore.searchParams.dropoffDate"
@@ -71,7 +71,7 @@
             hide-details
           />
         </v-col>
-        <v-col cols="5" sm="6" md="2">
+        <v-col cols="12" sm="6" md="2">
           <RentalTimeField v-model="vehicleStore.searchParams.dropoffTime" :label="r.dropoffTime" hide-details />
         </v-col>
         <v-col cols="12" md="2">
