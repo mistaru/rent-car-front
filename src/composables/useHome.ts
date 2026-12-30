@@ -33,13 +33,27 @@ export function useHomeLang() {
   return { lang, t, setLang };
 }
 
+// Год записан в конце модели: «4Runner 2022»
+const modelYear = (v: Vehicle) => Number(v.model.match(/\b(?:19|20)\d{2}\b/)?.[0] ?? 0);
+const modelName = (v: Vehicle) => `${v.brand} ${v.model}`.replace(/\b(?:19|20)\d{2}\b/, '').replace(/\s+/g, ' ').trim().toLowerCase();
+
+// Лучшие машины: сначала дорогие, при равной цене новые. Каждая модель один раз
+export function topVehicles(vehicles: Vehicle[], size: number): Vehicle[] {
+  const names = new Set<string>();
+  return vehicles
+    .filter(v => v.status === 'available' && v.images?.length)
+    .sort((a, b) => b.pricePerDay - a.pricePerDay || modelYear(b) - modelYear(a))
+    .filter(v => !names.has(modelName(v)) && names.add(modelName(v)))
+    .slice(0, size);
+}
+
 export function useHomeVehicles(size: number) {
   const vehicles = ref<Vehicle[]>([]);
 
   onMounted(async() => {
     try {
-      const data = await api.get<{ content: Vehicle[] }>('/api/v1/vehicles', { params: { page: 0, size } });
-      vehicles.value = withDemoPhotos(data.content);
+      const data = await api.get<{ content: Vehicle[] }>('/api/v1/vehicles', { params: { page: 0, size: 100 } });
+      vehicles.value = topVehicles(withDemoPhotos(data.content), size);
     } catch (e) {
       console.error('Failed to fetch vehicles', e);
     }
