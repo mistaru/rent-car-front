@@ -2,7 +2,7 @@
   <v-card class="filter-panel" elevation="1" rounded="0">
     <v-card-title class="text-subtitle-1 font-weight-bold pa-4 pb-2">
       <v-icon start color="primary">mdi-filter-variant</v-icon>
-      Filters
+      {{ r.filters }}
     </v-card-title>
 
     <v-divider />
@@ -11,12 +11,12 @@
       <!-- Car Class (static - from vehicle data) -->
       <div class="mb-5">
         <div class="text-caption text-medium-emphasis mb-2 font-weight-bold text-uppercase">
-          Car Class
+          {{ r.carClass }}
         </div>
         <v-select
           v-model="vehicleStore.filters.carClass"
-          :items="vehicleStore.carClasses"
-          label="All Classes"
+          :items="options(vehicleStore.carClasses)"
+          :label="r.allClasses"
           variant="outlined"
           density="comfortable"
           rounded="0"
@@ -28,14 +28,14 @@
       <!-- Dynamic Attribute Filters -->
       <div v-for="df in vehicleStore.dynamicFilters" :key="df.code" class="mb-5">
         <div class="text-caption text-medium-emphasis mb-2 font-weight-bold text-uppercase">
-          {{ df.name }}
+          {{ tr(df.name) }}
         </div>
 
         <!-- BOOLEAN → checkbox / switch -->
         <v-switch
           v-if="df.filterType === 'checkbox'"
           v-model="vehicleStore.filters[df.code]"
-          :label="vehicleStore.filters[df.code] === 'true' ? 'Да' : 'Все'"
+          :label="vehicleStore.filters[df.code] === 'true' ? r.yes : r.all"
           true-value="true"
           false-value=""
           color="primary"
@@ -50,11 +50,11 @@
           hide-details
           density="comfortable"
         >
-          <v-radio label="All" value="" color="primary" />
+          <v-radio :label="r.all" value="" color="primary" />
           <v-radio
             v-for="val in df.usedValues"
             :key="val"
-            :label="val"
+            :label="tr(val)"
             :value="val"
             color="primary"
           />
@@ -64,8 +64,8 @@
         <v-select
           v-else
           v-model="vehicleStore.filters[df.code]"
-          :items="df.usedValues"
-          label="All"
+          :items="options(df.usedValues)"
+          :label="r.all"
           variant="outlined"
           density="comfortable"
           rounded="0"
@@ -87,7 +87,7 @@
         @click="vehicleStore.applyFilters()"
       >
         <v-icon start>mdi-check</v-icon>
-        Apply Filters
+        {{ r.apply }}
       </v-btn>
       <v-btn
         block
@@ -97,7 +97,7 @@
         @click="vehicleStore.resetFilters()"
       >
         <v-icon start>mdi-refresh</v-icon>
-        Reset All
+        {{ r.reset }}
       </v-btn>
     </v-card-actions>
   </v-card>
@@ -105,9 +105,15 @@
 
 <script setup lang="ts">
 import { onMounted } from 'vue';
+import { useRentalLang } from '@/composables/useRentalLang';
 import { useVehicleStore } from '@/stores/vehicles';
 
 const vehicleStore = useVehicleStore();
+const { r, tr } = useRentalLang();
+
+function options(values: string[]) {
+  return values.map(value => ({ title: tr(value), value }));
+}
 
 onMounted(() => {
   vehicleStore.fetchDynamicFilters();

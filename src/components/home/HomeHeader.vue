@@ -44,7 +44,7 @@
             <a v-else :href="`#${id}`">{{ t.nav[id] }}</a>
           </template>
         </nav>
-        <div v-if="!hideLangs" class="home-langs">
+        <div class="home-langs">
           <button
             v-for="code in HOME_LANGS"
             :key="code"
@@ -68,7 +68,6 @@ import type { HomeNavId } from '@/const/home-texts';
 defineProps<{
   nav: HomeNavId[];
   ornament?: boolean;
-  hideLangs?: boolean;
   // Разделы меню находятся на главной, а не на этой странице
   subpage?: boolean;
 }>();

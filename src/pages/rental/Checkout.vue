@@ -1,13 +1,13 @@
 <template>
   <v-theme-provider theme="ironhorse">
   <div class="home rental v-theme--ironhorse">
-    <HomeHeader :nav="['cars', 'tours', 'foreigners', 'contacts']" ornament hide-langs subpage />
+    <HomeHeader :nav="['cars', 'tours', 'foreigners', 'contacts']" ornament subpage />
 
     <div class="rental-hero">
       <div class="home__container">
-        <a href="/vehicles" class="rental-hero__back" @click.prevent="goBack">← Back to catalog</a>
-        <h1>Checkout</h1>
-        <p>Complete your booking in a few steps</p>
+        <a href="/vehicles" class="rental-hero__back" @click.prevent="goBack">← {{ r.back }}</a>
+        <h1>{{ r.checkout }}</h1>
+        <p>{{ r.checkoutLead }}</p>
       </div>
     </div>
 
@@ -27,9 +27,9 @@
             <div class="success-icon-wrapper mb-5">
               <v-icon size="72" color="success">mdi-check-circle</v-icon>
             </div>
-            <h2 class="text-h4 font-weight-bold mb-3 text-black">Booking Request Sent!</h2>
+            <h2 class="text-h4 font-weight-bold mb-3 text-black">{{ r.sentTitle }}</h2>
             <p class="text-body-1 text-black mb-5" style="font-size: 16px;">
-              Your request has been successfully submitted.
+              {{ r.sentText }}
             </p>
 
             <v-alert
@@ -37,28 +37,28 @@
               type="success" variant="tonal" rounded="0" class="text-left mb-4" density="compact"
             >
               <div class="text-body-1 text-black">
-                A confirmation email has been sent to
+                {{ r.sentEmail }}
                 <strong>{{ bookingStore.personalInfo.email }}</strong>.
-                Please check your inbox.
+                {{ r.checkInbox }}
               </div>
             </v-alert>
 
             <v-card variant="tonal" color="grey-lighten-3" rounded="0" class="pa-4 text-left mb-5">
               <div class="text-body-2 text-black mb-3 font-weight-bold text-uppercase">
-                What happens next?
+                {{ r.nextTitle }}
               </div>
               <div class="d-flex align-start ga-2 mb-2">
                 <v-icon size="16" color="primary" class="mt-0">mdi-clock-outline</v-icon>
-                <span class="text-body-1 text-black">Our managers will review your request and confirm it shortly.</span>
+                <span class="text-body-1 text-black">{{ r.nextReview }}</span>
               </div>
               <div class="d-flex align-start ga-2 mb-2">
                 <v-icon size="16" color="primary">mdi-email-outline</v-icon>
-                <span class="text-body-1 text-black">You'll receive an email once your booking status changes.</span>
+                <span class="text-body-1 text-black">{{ r.nextEmail }}</span>
               </div>
               <div class="d-flex align-start ga-2">
                 <v-icon size="16" color="success">mdi-whatsapp</v-icon>
                 <span class="text-body-1 text-black">
-            Questions? Contact us:<br>
+            {{ r.questions }}<br>
             <a href="mailto:admin@ironhorseasia.com" class="text-primary">admin@ironhorseasia.com</a>
             &nbsp;·&nbsp;
             <a href="https://wa.me/996500000123" target="_blank" class="text-primary">+996 500 000 123</a>
@@ -68,7 +68,7 @@
 
             <v-btn color="primary" rounded="0" size="x-large" block class="mt-4" @click="goToVehicles">
               <v-icon start>mdi-car-multiple</v-icon>
-              Back to Catalog
+              {{ r.toCatalog }}
             </v-btn>
           </v-card-text>
         </v-card>
@@ -84,19 +84,19 @@
                 <v-icon size="26">mdi-alert-circle-outline</v-icon>
               </v-avatar>
               <div>
-                <div class="text-h6 font-weight-bold">Before you confirm</div>
-                <div class="text-body-2 text-medium-emphasis">Please review your details</div>
+                <div class="text-h6 font-weight-bold">{{ r.beforeConfirm }}</div>
+                <div class="text-body-2 text-medium-emphasis">{{ r.reviewDetails }}</div>
               </div>
             </div>
 
             <v-alert type="info" variant="tonal" rounded="0" class="mb-4" density="compact">
-              Please check your contact information. We will get back to you shortly to confirm your booking.
+              {{ r.checkContacts }}
             </v-alert>
 
             <!-- Summary -->
             <div class="confirm-summary pa-3 mb-4">
               <div class="d-flex justify-space-between mb-1">
-                <span class="text-body-2 text-black mb-3 font-weight-bold text-uppercase">Name</span>
+                <span class="text-body-2 text-black mb-3 font-weight-bold text-uppercase">{{ r.name }}</span>
                 <span class="text-body-1 text-black mb-3 font-weight-medium">{{ bookingStore.personalInfo.fullName }}</span>
               </div>
               <div v-if="bookingStore.personalInfo.email" class="d-flex justify-space-between mb-1">
@@ -104,12 +104,12 @@
                 <span class="text-body-1 text-black mb-3 font-weight-medium">{{ bookingStore.personalInfo.email }}</span>
               </div>
               <div v-if="bookingStore.personalInfo.phone" class="d-flex justify-space-between mb-1">
-                <span class="text-body-2 text-black mb-3 font-weight-bold text-uppercase">Phone</span>
+                <span class="text-body-2 text-black mb-3 font-weight-bold text-uppercase">{{ r.phone }}</span>
                 <span class="text-body-1 text-black mb-3 font-weight-medium">{{ bookingStore.personalInfo.phone }}</span>
               </div>
               <v-divider class="my-2" />
               <div class="d-flex justify-space-between align-center mt-2 total-box pa-3">
-                <span class="text-body-2 text-black mb-3 font-weight-bold text-uppercase">Total</span>
+                <span class="text-body-2 text-black mb-3 font-weight-bold text-uppercase">{{ r.total }}</span>
                 <span class="text-h6 font-weight-bold text-primary">${{ bookingStore.totalAmount }}</span>
               </div>
             </div></v-card-text>
@@ -122,7 +122,7 @@
               size="x-large"
               @click="confirmDialog = false"
             >
-              Go Back
+              {{ r.goBack }}
             </v-btn>
             <v-btn
               color="primary"
@@ -133,7 +133,7 @@
               :loading="bookingStore.submitting"
               @click="handleConfirmBooking"
             ><v-icon start>mdi-check-circle</v-icon>
-              Yes, Confirm
+              {{ r.confirm }}
             </v-btn>
           </v-card-actions>
         </v-card>
@@ -147,12 +147,12 @@
         class="pa-12 text-center"
       >
         <v-icon size="64" color="grey-lighten-1" class="mb-4">mdi-car-off</v-icon>
-        <h3 class="text-h6 font-weight-bold mb-2">No vehicle selected</h3>
+        <h3 class="text-h6 font-weight-bold mb-2">{{ r.noVehicle }}</h3>
         <p class="text-body-2 text-medium-emphasis mb-4">
-          Please select a vehicle from the catalog first.
+          {{ r.chooseFirst }}
         </p>
         <v-btn color="primary" rounded="0" @click="goToVehicles">
-          Browse Vehicles
+          {{ r.browse }}
         </v-btn>
       </v-card>
 
@@ -166,7 +166,7 @@
               <v-avatar color="primary" size="32">
                 <span class="text-body-2 font-weight-bold text-white">1</span>
               </v-avatar>
-              <span class="text-subtitle-1 font-weight-bold">Booking Details</span>
+              <span class="text-subtitle-1 font-weight-bold">{{ r.stepBooking }}</span>
             </v-card-title>
             <v-card-text class="pa-5 pt-0">
               <v-row dense>
@@ -174,22 +174,22 @@
                   <v-autocomplete
                     v-model="bookingStore.bookingDetails.pickupLocation"
                     :items="bookingStore.locations"
-                    item-title="name"
+                    :item-title="(l) => tr(l.name)"
                     item-value="id"
-                    label="Pick-up Location"
+                    :label="r.pickupLocation"
                     prepend-inner-icon="mdi-map-marker"
                     variant="outlined"
                     density="comfortable"
                     rounded="0"
                     :rules="[rules.requiredSelect]"
-                    placeholder="Search location..."
+                    :placeholder="r.searchLocation"
                     persistent-placeholder
-                    no-data-text="No locations found"
+                    :no-data-text="r.noLocations"
                     clearable
                   >
                     <template #item="{ item, props }">
                       <v-list-item v-bind="props">
-                        <template #subtitle>{{ item.raw.city }}, {{ item.raw.country }}</template>
+                        <template #subtitle>{{ tr(item.raw.city) }}, {{ tr(item.raw.country) }}</template>
                       </v-list-item>
                     </template>
                   </v-autocomplete>
@@ -198,76 +198,47 @@
                   <v-autocomplete
                     v-model="bookingStore.bookingDetails.dropoffLocation"
                     :items="bookingStore.locations"
-                    item-title="name"
+                    :item-title="(l) => tr(l.name)"
                     item-value="id"
-                    label="Drop-off Location"
+                    :label="r.dropoffLocation"
                     prepend-inner-icon="mdi-map-marker-check"
                     variant="outlined"
                     density="comfortable"
                     rounded="0"
                     :rules="[rules.requiredSelect]"
-                    placeholder="Search location..."
+                    :placeholder="r.searchLocation"
                     persistent-placeholder
-                    no-data-text="No locations found"
+                    :no-data-text="r.noLocations"
                     clearable
                   >
                     <template #item="{ item, props }">
                       <v-list-item v-bind="props">
-                        <template #subtitle>{{ item.raw.city }}, {{ item.raw.country }}</template>
+                        <template #subtitle>{{ tr(item.raw.city) }}, {{ tr(item.raw.country) }}</template>
                       </v-list-item>
                     </template>
                   </v-autocomplete>
                 </v-col><v-col cols="12" sm="6">
-                <v-text-field
+                <RentalDateField
                   v-model="bookingStore.bookingDetails.pickupDate"
-                  label="Pick-up Date"
-                  prepend-inner-icon="mdi-calendar-arrow-right"
-                  variant="outlined"
-                  density="comfortable"
-                  rounded="0"
-                  type="date"
-                  :min="minPickupDate"
+                  :label="r.pickupDate"
                   :rules="[rules.required]"
-                  persistent-placeholder
+                  @picked="onPickupPicked"
                 />
               </v-col>
                 <v-col cols="12" sm="6">
-                  <v-text-field
-                    v-model="bookingStore.bookingDetails.pickupTime"
-                    label="Pick-up Time"
-                    prepend-inner-icon="mdi-clock-outline"
-                    variant="outlined"
-                    density="comfortable"
-                    rounded="0"
-                    type="time"
-                    persistent-placeholder
-                  />
+                  <RentalTimeField v-model="bookingStore.bookingDetails.pickupTime" :label="r.pickupTime" />
                 </v-col>
                 <v-col cols="12" sm="6">
-                  <v-text-field
+                  <RentalDateField
+                    ref="dropoffField"
                     v-model="bookingStore.bookingDetails.dropoffDate"
-                    label="Drop-off Date"
-                    prepend-inner-icon="mdi-calendar-arrow-left"
-                    variant="outlined"
-                    density="comfortable"
-                    rounded="0"
-                    type="date"
-                    :min="minDropoffDate"
+                    :label="r.dropoffDate"
+                    :after="bookingStore.bookingDetails.pickupDate"
                     :rules="[rules.required]"
-                    persistent-placeholder
                   />
                 </v-col>
                 <v-col cols="12" sm="6">
-                  <v-text-field
-                    v-model="bookingStore.bookingDetails.dropoffTime"
-                    label="Drop-off Time"
-                    prepend-inner-icon="mdi-clock-outline"
-                    variant="outlined"
-                    density="comfortable"
-                    rounded="0"
-                    type="time"
-                    persistent-placeholder
-                  />
+                  <RentalTimeField v-model="bookingStore.bookingDetails.dropoffTime" :label="r.dropoffTime" />
                 </v-col></v-row>
             </v-card-text>
           </v-card>
@@ -278,27 +249,27 @@
               <v-avatar color="primary" size="32">
                 <span class="text-body-2 font-weight-bold text-white">2</span>
               </v-avatar>
-              <span class="text-subtitle-1 font-weight-bold">Personal Information</span>
+              <span class="text-subtitle-1 font-weight-bold">{{ r.stepPersonal }}</span>
             </v-card-title>
             <v-card-text class="pa-5 pt-0">
               <v-row dense>
                 <v-col cols="12">
                   <v-text-field
                     v-model="bookingStore.personalInfo.fullName"
-                    label="Full Name"
+                    :label="r.fullName"
                     prepend-inner-icon="mdi-account"
                     variant="outlined"
                     density="comfortable"
                     rounded="0"
                     :rules="[rules.required, rules.minLength(2)]"
-                    placeholder="John Doe"
+                    :placeholder="r.fullNameExample"
                     persistent-placeholder
                   />
                 </v-col>
                 <v-col cols="12" sm="6">
                   <v-text-field
                     v-model="bookingStore.personalInfo.email"
-                    label="Email (or phone)"
+                    :label="r.emailOrPhone"
                     prepend-inner-icon="mdi-email-outline"
                     variant="outlined"
                     density="comfortable"
@@ -312,25 +283,25 @@
                 <v-col cols="12" sm="6">
                   <v-text-field
                     v-model="bookingStore.personalInfo.phone"
-                    label="Phone Number (or email)"
+                    :label="r.phoneOrEmail"
                     prepend-inner-icon="mdi-phone"
                     variant="outlined"
                     density="comfortable"
                     rounded="0"
                     :rules="[rules.phoneOrEmail]"
-                    placeholder="+1 (555) 123-4567"
+                    placeholder="+996 000 000 000"
                     persistent-placeholder
                   />
                 </v-col>
                 <v-col cols="12">
                   <v-textarea
                     v-model="bookingStore.personalInfo.additionalInfo"
-                    label="Additional Info"
+                    :label="r.comment"
                     prepend-inner-icon="mdi-text-box-outline"
                     variant="outlined"
                     density="comfortable"
                     rounded="0"
-                    placeholder="Special requests, notes, etc."
+                    :placeholder="r.commentExample"
                     persistent-placeholder
                     rows="3"
                     auto-grow
@@ -347,7 +318,7 @@
               <v-avatar color="primary" size="32">
                 <span class="text-body-2 font-weight-bold text-white">3</span>
               </v-avatar>
-              <span class="text-subtitle-1 font-weight-bold">Additional Options</span>
+              <span class="text-subtitle-1 font-weight-bold">{{ r.stepOptions }}</span>
             </v-card-title>
             <v-card-text class="pa-5 pt-0">
               <div
@@ -357,7 +328,7 @@
               >
                 <div class="d-flex align-center ga-2 mb-3">
                   <v-icon size="20" color="primary">{{ group.icon }}</v-icon>
-                  <span class="text-subtitle-2 font-weight-bold text-medium-emphasis text-uppercase ls-wide">{{ group.label }}</span>
+                  <span class="text-subtitle-2 font-weight-bold text-medium-emphasis text-uppercase ls-wide">{{ tr(group.label) }}</span>
                 </div>
                 <v-row dense>
                   <v-col
@@ -384,15 +355,15 @@
                         <h4
                           :class="['text-subtitle-2 font-weight-bold mb-1', { 'text-grey-lighten-1': addon.maxQuantity === 0 }]"
                           @click="bookingStore.toggleAddon(addon.id)"
-                        >{{ addon.title }}</h4>
-                        <p class="text-caption text-medium-emphasis mb-2" @click="bookingStore.toggleAddon(addon.id)">{{ addon.description }}</p>
+                        >{{ tr(addon.title) }}</h4>
+                        <p class="text-caption text-medium-emphasis mb-2" @click="bookingStore.toggleAddon(addon.id)">{{ tr(addon.description) }}</p>
                         <v-chip
                           v-if="addon.maxQuantity === 0"
                           size="small"
                           color="grey-lighten-1"
                           variant="tonal"
                         >
-                          Unavailable
+                          {{ r.unavailable }}
                         </v-chip>
                         <v-chip
                           v-else
@@ -401,7 +372,7 @@
                           :variant="addon.selected ? 'elevated' : 'tonal'"
                           @click="bookingStore.toggleAddon(addon.id)"
                         >
-                          {{ addon.pricePerDay > 0 ? (addon.pricingType === 'ONE_TIME' ? `+$${addon.pricePerDay}` : `+$${addon.pricePerDay}/day`) : 'Free' }}
+                          {{ addon.pricePerDay > 0 ? (addon.pricingType === 'ONE_TIME' ? `+$${addon.pricePerDay}` : `+$${addon.pricePerDay} / ${r.day}`) : r.free }}
                         </v-chip>
                         <!-- Quantity controls -->
                         <div v-if="addon.selected && addon.maxQuantity !== 1" class="d-flex align-center justify-center ga-2 mt-3" @click.stop>
@@ -443,19 +414,18 @@
               <v-avatar color="primary" size="32">
                 <span class="text-body-2 font-weight-bold text-white">4</span>
               </v-avatar>
-              <span class="text-subtitle-1 font-weight-bold">Documents</span>
-              <v-chip size="x-small" color="info" variant="tonal" class="ml-2">Optional</v-chip>
+              <span class="text-subtitle-1 font-weight-bold">{{ r.stepDocuments }}</span>
             </v-card-title>
             <v-card-text class="pa-5 pt-0">
               <v-alert type="info" variant="tonal" density="compact" rounded="0" class="mb-4">
-                Upload passport and driver's license for faster verification. You can also send them later.
+                {{ r.documentsHint }}
               </v-alert>
 
               <div v-for="docType in localDocTypes" :key="docType.value" class="mb-4">
                 <div class="d-flex align-center ga-2 mb-2">
                   <v-icon size="20" :color="localFiles[docType.value] ? 'success' : 'grey'">{{ docType.icon }}</v-icon>
-                  <span class="text-subtitle-2 font-weight-bold">{{ docType.label }}</span>
-                  <v-chip v-if="localFiles[docType.value]" size="x-small" color="success" variant="tonal">Ready</v-chip>
+                  <span class="text-subtitle-2 font-weight-bold">{{ r[docType.label] }}</span>
+                  <v-chip v-if="localFiles[docType.value]" size="x-small" color="success" variant="tonal">{{ r.ready }}</v-chip>
                 </div>
 
                 <div v-if="localFiles[docType.value]" class="d-flex align-center ga-2 pa-2" style="background: rgba(0,0,0,0.03)">
@@ -479,11 +449,11 @@
                   @click="pickLocalFile(docType.value)"
                 >
                   <v-icon size="36" color="grey-lighten-1" class="mb-2">mdi-cloud-upload-outline</v-icon>
-                  <p class="text-body-2 text-medium-emphasis mb-2">Drag & drop or click to upload</p>
+                  <p class="text-body-2 text-medium-emphasis mb-2">{{ r.drop }}</p>
                   <v-btn size="small" variant="tonal" color="primary" rounded="0" @click.stop="pickLocalFile(docType.value)">
-                    Choose File
+                    {{ r.chooseFile }}
                   </v-btn>
-                  <p class="text-caption text-medium-emphasis mt-2">JPG, PNG, PDF — max 10MB</p>
+                  <p class="text-caption text-medium-emphasis mt-2">{{ r.fileLimits }}</p>
                 </div>
               </div>
 
@@ -493,7 +463,7 @@
               <v-dialog v-model="localPreviewDialog" max-width="800">
                 <v-card rounded="0">
                   <v-card-title class="d-flex justify-space-between align-center">
-                    <span>Preview</span>
+                    <span>{{ r.preview }}</span>
                     <v-btn icon variant="text" @click="localPreviewDialog = false"><v-icon>mdi-close</v-icon></v-btn>
                   </v-card-title>
                   <v-card-text class="pa-0">
@@ -539,7 +509,7 @@
                     </h4>
                     <div class="d-flex align-center ga-2 mt-1 flex-wrap">
                       <v-chip size="x-small" variant="tonal" color="grey-darken-1">
-                        {{ bookingStore.selectedVehicle!.carClass }}
+                        {{ tr(bookingStore.selectedVehicle!.carClass) }}
                       </v-chip>
                       <v-chip
                         v-if="bookingStore.priceBreakdown?.tierName"
@@ -547,21 +517,21 @@
                         color="primary"
                         variant="tonal"
                       >
-                        {{ bookingStore.priceBreakdown.tierName }}
+                        {{ tr(bookingStore.priceBreakdown.tierName) }}
                       </v-chip>
                     </div>
                   </div>
                   <div class="text-right">
                     <div class="text-body-2 text-primary font-weight-bold">
                       <template v-if="bookingStore.priceBreakdown">
-                        ${{ bookingStore.priceBreakdown.pricePerDay }}/day
+                        ${{ bookingStore.priceBreakdown.pricePerDay }} / {{ r.day }}
                       </template>
                       <template v-else>
-                        from ${{ bookingStore.selectedVehicle!.minPricePerDay || bookingStore.selectedVehicle!.pricePerDay }}/day
+                        {{ r.from }} ${{ bookingStore.selectedVehicle!.minPricePerDay || bookingStore.selectedVehicle!.pricePerDay }} / {{ r.day }}
                       </template>
                     </div>
                     <div class="text-body-2 text-medium-emphasis">
-                      {{ bookingStore.rentalDays }} day(s)
+                      {{ r.days(bookingStore.rentalDays) }}
                     </div>
                   </div>
                 </div>
@@ -580,12 +550,12 @@
               <v-card-text class="pa-4">
                 <h4 class="text-subtitle-2 font-weight-bold mb-3 d-flex align-center ga-2">
                   <v-icon size="16" color="primary">mdi-receipt-text</v-icon>
-                  Price Breakdown
+                  {{ r.priceBreakdown }}
                 </h4>
 
                 <div class="d-flex justify-space-between mb-2">
                   <span class="text-body-2 text-medium-emphasis">
-                    Rental Rate ({{ bookingStore.rentalDays }} × ${{ bookingStore.priceBreakdown ? bookingStore.priceBreakdown.pricePerDay : bookingStore.selectedVehicle!.pricePerDay }})
+                    {{ r.rentalRate }} ({{ bookingStore.rentalDays }} × ${{ bookingStore.priceBreakdown ? bookingStore.priceBreakdown.pricePerDay : bookingStore.selectedVehicle!.pricePerDay }})
                   </span>
                   <span class="text-body-2 font-weight-medium">${{ bookingStore.rentalRate }}</span>
                 </div>
@@ -597,10 +567,10 @@
                 >
                   <span class="text-body-2 text-medium-emphasis">
                     <template v-if="addon.pricingType === 'ONE_TIME'">
-                      {{ addon.title }}{{ addon.quantity > 1 ? ` ×${addon.quantity}` : '' }}
+                      {{ tr(addon.title) }}{{ addon.quantity > 1 ? ` ×${addon.quantity}` : '' }}
                     </template>
                     <template v-else>
-                      {{ addon.title }} ({{ bookingStore.rentalDays }} × ${{ addon.pricePerDay }}{{ addon.quantity > 1 ? ` ×${addon.quantity}` : '' }})
+                      {{ tr(addon.title) }} ({{ bookingStore.rentalDays }} × ${{ addon.pricePerDay }}{{ addon.quantity > 1 ? ` ×${addon.quantity}` : '' }})
                     </template>
                   </span>
                   <span class="text-body-2 font-weight-medium">
@@ -614,20 +584,20 @@
                 </div>
 
                 <div v-if="bookingStore.serviceFee" class="d-flex justify-space-between mb-2">
-                  <span class="text-body-2 text-medium-emphasis">Service Fee</span>
+                  <span class="text-body-2 text-medium-emphasis">{{ r.serviceFee }}</span>
                   <span class="text-body-2 font-weight-medium">${{ bookingStore.serviceFee }}</span>
                 </div>
 
                 <v-divider class="my-3" />
 
                 <div class="d-flex justify-space-between align-center mb-2">
-                  <span class="text-subtitle-1 font-weight-bold">Total Amount</span>
+                  <span class="text-subtitle-1 font-weight-bold">{{ r.totalAmount }}</span>
                   <span class="text-h5 font-weight-bold text-primary">${{ bookingStore.totalAmount }}</span>
                 </div>
 
                 <!-- Prepayment info -->
                 <div v-if="bookingStore.priceBreakdown?.prepaymentAmount" class="d-flex justify-space-between align-center mb-3">
-                  <span class="text-body-2 text-medium-emphasis">Prepayment (15%)</span>
+                  <span class="text-body-2 text-medium-emphasis">{{ r.prepayment }}</span>
                   <span class="text-body-2 font-weight-bold text-success">${{ bookingStore.priceBreakdown.prepaymentAmount }}</span>
                 </div>
 
@@ -638,7 +608,7 @@
                   class="mb-4"
                   prepend-icon="mdi-information"
                 >
-                  Booking confirmed after 15% prepayment
+                  {{ r.prepaymentNote }}
                 </v-chip>
 
                 <!-- Validation messages -->
@@ -650,7 +620,7 @@
                   rounded="0"
                   class="mb-2"
                 >
-                  Please fill in pick-up and drop-off locations
+                  {{ r.needLocations }}
                 </v-alert>
                 <v-alert
                   v-if="!bookingStore.isPersonalInfoValid"
@@ -660,7 +630,7 @@
                   rounded="0"
                   class="mb-2"
                 >
-                  Please complete personal information
+                  {{ r.needPersonal }}
                 </v-alert>
                 <v-alert
                   v-if="!documentsReady"
@@ -670,7 +640,7 @@
                   rounded="0"
                   class="mb-2"
                 >
-                  Please upload passport and driver's license
+                  {{ r.needDocuments }}
                 </v-alert>
 
                 <v-btn
@@ -684,7 +654,7 @@
                   :loading="bookingStore.submitting"
                   @click="openConfirmDialog"
                 ><v-icon start>mdi-check-circle</v-icon>
-                  Confirm and Request Booking
+                  {{ r.submit }}
                 </v-btn>
               </v-card-text>
             </v-card>
@@ -700,34 +670,38 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, watch, onMounted, onBeforeUnmount } from 'vue';
+import { ref, computed, nextTick, watch, onMounted, onBeforeUnmount } from 'vue';
 import { useRouter, useRoute } from 'vue-router';
 import { useBookingStore } from '@/stores/booking';
 import type { AddonOption } from '@/stores/booking';
 import HomeFooter from '@/components/home/HomeFooter.vue';
 import HomeHeader from '@/components/home/HomeHeader.vue';
+import { useRentalLang } from '@/composables/useRentalLang';
 import CarImageCarousel from '@/components/rental/CarImageCarousel.vue';
+import RentalDateField from '@/components/rental/RentalDateField.vue';
+import RentalTimeField from '@/components/rental/RentalTimeField.vue';
 import api, { BASE_URL } from '@/axios/api';
 
 const router = useRouter();
 const route = useRoute();
 const bookingStore = useBookingStore();
+const { r, tr } = useRentalLang();
 
 const selectedAddons = computed(() => bookingStore.addons.filter((a: AddonOption) => a.selected));
 
-const minDropoffDate = computed(() => {
-  return bookingStore.bookingDetails.pickupDate || new Date().toISOString().split('T')[0];
-});
+const dropoffField = ref<InstanceType<typeof RentalDateField>>();
 
-const minPickupDate = computed(() => {
-  return new Date().toISOString().split('T')[0];
-});
+async function onPickupPicked() {
+  // Сначала сработает watch, который убирает дату возврата раньше получения
+  await nextTick();
+  if (!bookingStore.bookingDetails.dropoffDate) dropoffField.value?.show();
+}
 
 const pickupLocationName = computed(() => {
   const id = bookingStore.bookingDetails.pickupLocation;
-  if (!id) return 'Location TBD';
+  if (!id) return r.value.noLocation;
   const loc = bookingStore.locations.find((l: any) => l.id === id);
-  return loc ? loc.name : 'Location TBD';
+  return loc ? tr(loc.name) : r.value.noLocation;
 });
 
 const vehicleImages = computed((): string[] => {
@@ -748,8 +722,8 @@ const vehicleImages = computed((): string[] => {
 
 // ─── Documents (Step 4) ───
 const localDocTypes = [
-  { value: 'PASSPORT' as const, label: 'Passport', icon: 'mdi-passport' },
-  { value: 'DRIVERS_LICENSE' as const, label: "Driver's License", icon: 'mdi-card-account-details' },
+  { value: 'PASSPORT' as const, label: 'passport' as const, icon: 'mdi-passport' },
+  { value: 'DRIVERS_LICENSE' as const, label: 'license' as const, icon: 'mdi-card-account-details' },
 ];
 
 const localFiles = ref<Record<string, File | null>>({
@@ -823,23 +797,23 @@ watch(
 
 watch(() => bookingStore.bookingDetails.pickupDate, (newPickup) => {
   const dropoff = bookingStore.bookingDetails.dropoffDate;
-  if (newPickup && dropoff && dropoff < newPickup) {
+  if (newPickup && dropoff && dropoff <= newPickup) {
     bookingStore.bookingDetails.dropoffDate = null;
   }
 });
 
 const rules = {
-  required: (v: string) => !!v?.trim() || 'This field is required',
-  requiredSelect: (v: any) => v !== null && v !== undefined || 'Please select a location',
-  email: (v: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) || 'Invalid email format',
-  phone: (v: string) => v?.trim().length >= 7 || 'Phone number must be at least 7 characters',
+  required: (v: string) => !!v?.trim() || r.value.required,
+  requiredSelect: (v: any) => v !== null && v !== undefined || r.value.requiredSelect,
+  email: (v: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) || r.value.badEmail,
+  phone: (v: string) => v?.trim().length >= 7 || r.value.badPhone,
   emailOrPhone: (v: string) => v?.trim()
     ? rules.email(v)
-    : !!bookingStore.personalInfo.phone?.trim() || 'Enter email or phone number',
+    : !!bookingStore.personalInfo.phone?.trim() || r.value.needContact,
   phoneOrEmail: (v: string) => v?.trim()
     ? rules.phone(v)
-    : !!bookingStore.personalInfo.email?.trim() || 'Enter phone number or email',
-  minLength: (min: number) => (v: string) => v?.trim().length >= min || `Minimum ${min} characters`,
+    : !!bookingStore.personalInfo.email?.trim() || r.value.needContact,
+  minLength: (min: number) => (v: string) => v?.trim().length >= min || r.value.minLength(min),
 };
 
 const confirmDialog = ref(false);

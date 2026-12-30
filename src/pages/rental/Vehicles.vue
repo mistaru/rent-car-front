@@ -1,12 +1,12 @@
 <template>
   <v-theme-provider theme="ironhorse">
   <div class="home rental v-theme--ironhorse">
-    <HomeHeader :nav="['cars', 'tours', 'foreigners', 'contacts']" ornament hide-langs subpage />
+    <HomeHeader :nav="['cars', 'tours', 'foreigners', 'contacts']" ornament subpage />
 
     <div class="rental-hero">
       <div class="home__container">
-        <h1>Car Rental</h1>
-        <p>Car rental — explore our exclusive fleet</p>
+        <h1>{{ t.pickCar }}</h1>
+        <p>{{ r.lead }}</p>
       </div>
     </div>
 
@@ -59,12 +59,12 @@
             class="pa-12 text-center"
           >
             <v-icon size="64" color="grey-lighten-1" class="mb-4">mdi-car-off</v-icon>
-            <h3 class="text-h6 font-weight-bold mb-2">No vehicles found</h3>
+            <h3 class="text-h6 font-weight-bold mb-2">{{ r.noVehicles }}</h3>
             <p class="text-body-2 text-medium-emphasis mb-4">
-              Try adjusting your filters or search criteria
+              {{ r.tryOther }}
             </p>
             <v-btn color="primary" variant="tonal" rounded="0" @click="vehicleStore.resetFilters()">
-              Reset Filters
+              {{ r.reset }}
             </v-btn>
           </v-card>
 
@@ -73,8 +73,7 @@
             <!-- Results Counter -->
             <div class="d-flex align-center justify-space-between mb-4">
               <span class="text-body-2 text-medium-emphasis">
-                Displaying <strong>{{ vehicleStore.vehicles.length }}</strong>
-                of <strong>{{ vehicleStore.totalCount }}</strong> vehicles
+                {{ r.shown(vehicleStore.vehicles.length, vehicleStore.totalCount) }}
               </span>
             </div>
 
@@ -101,7 +100,7 @@
                 @click="vehicleStore.nextPage()"
               >
                 <v-icon start>mdi-plus</v-icon>
-                Load More Results
+                {{ r.more }}
               </v-btn>
             </div>
           </template>
@@ -119,6 +118,7 @@
 <script setup lang="ts">
 import { computed, onMounted } from 'vue';
 import { withDemoPhotos } from '@/composables/useHome';
+import { useRentalLang } from '@/composables/useRentalLang';
 import { useVehicleStore } from '@/stores/vehicles';
 import SearchBar from '@/components/rental/SearchBar.vue';
 import FilterPanel from '@/components/rental/FilterPanel.vue';
@@ -127,6 +127,7 @@ import HomeFooter from '@/components/home/HomeFooter.vue';
 import HomeHeader from '@/components/home/HomeHeader.vue';
 
 const vehicleStore = useVehicleStore();
+const { t, r } = useRentalLang();
 const vehicles = computed(() => withDemoPhotos(vehicleStore.vehicles));
 
 onMounted(() => {

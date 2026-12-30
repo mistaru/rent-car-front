@@ -186,7 +186,9 @@ export const useBookingStore = defineStore('booking', () => {
   const isBookingDetailsValid = computed(() => {
     return (
       bookingDetails.value.pickupLocation !== null &&
-      bookingDetails.value.dropoffLocation !== null
+      bookingDetails.value.dropoffLocation !== null &&
+      !!bookingDetails.value.pickupDate &&
+      !!bookingDetails.value.dropoffDate
     );
   });
 

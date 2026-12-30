@@ -12,7 +12,7 @@
   >
     <!-- Image -->
     <div class="vehicle-card__image-wrapper">
-      <div v-if="!vehicle.images?.[0]" class="vehicle-card__no-photo">Photo coming soon</div>
+      <div v-if="!vehicle.images?.[0]" class="vehicle-card__no-photo">{{ t.noPhoto }}</div>
       <v-img
         v-else
         :src="vehicle.images[0]"
@@ -37,7 +37,7 @@
         size="small"
         label
       >
-        {{ vehicle.status === 'booked' ? 'Booked' : 'Unavailable' }}
+        {{ vehicle.status === 'booked' ? r.booked : r.unavailable }}
       </v-chip>
     </div>
 
@@ -52,10 +52,10 @@
       <div class="d-flex align-center justify-space-between mt-auto">
         <div>
           <span class="text-caption text-medium-emphasis">
-            {{ vehicle.minPricePerDay ? 'Starting from' : 'Per day' }}
+            {{ vehicle.minPricePerDay ? r.startingFrom : r.perDayLabel }}
           </span>
           <div class="vehicle-card__price text-h6 font-weight-bold">
-            ${{ vehicle.minPricePerDay || vehicle.pricePerDay }}<span class="text-caption font-weight-regular">/day</span>
+            ${{ vehicle.minPricePerDay || vehicle.pricePerDay }}<span class="text-caption font-weight-regular"> / {{ r.day }}</span>
           </div>
         </div>
         <v-btn
@@ -66,7 +66,7 @@
           :disabled="vehicle.status !== 'available'"
           @click.stop="handleClick"
         >
-          View Details
+          {{ r.details }}
           <v-icon end>mdi-arrow-right</v-icon>
         </v-btn>
       </div>
@@ -76,6 +76,7 @@
 
 <script setup lang="ts">
 import { useRouter } from 'vue-router';
+import { useRentalLang } from '@/composables/useRentalLang';
 import type { Vehicle } from '@/stores/vehicles';
 import { useVehicleStore } from '@/stores/vehicles';
 import { useBookingStore } from '@/stores/booking';
@@ -85,6 +86,7 @@ const props = defineProps<{
 }>();
 
 const router = useRouter();
+const { t, r } = useRentalLang();
 const vehicleStore = useVehicleStore();
 const bookingStore = useBookingStore();
 
@@ -95,6 +97,8 @@ function handleClick() {
     pickupLocation: vehicleStore.searchParams.pickupLocation,
     pickupDate: vehicleStore.searchParams.pickupDate,
     pickupTime: vehicleStore.searchParams.pickupTime,
+    dropoffDate: vehicleStore.searchParams.dropoffDate,
+    dropoffTime: vehicleStore.searchParams.dropoffTime,
   });
   router.push({ name: 'Checkout', params: { id: props.vehicle.id } });
 }
