@@ -11,7 +11,7 @@ const ENV_MAP: Record<Env, string> = {
   local:      'http://localhost:8081',
   test:       'http://178.104.61.164:8080',
   staging:    'https://staging.domain.com',
-  // Сервер клиента: nginx сам передаёт /api нашему бэкенду
+  // На домене клиента API доступен по тому же адресу: Caddy передаёт /api бэкенду
   site:       window.location.origin,
   production: 'http://178.105.184.173:8080',
 };
