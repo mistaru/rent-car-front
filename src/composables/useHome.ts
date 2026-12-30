@@ -3,7 +3,7 @@ import api from '@/axios/api';
 import { HOME_TEXTS, type HomeLang } from '@/const/home-texts';
 import type { Vehicle } from '@/stores/vehicles';
 
-export const HOME_LANGS: HomeLang[] = ['ru', 'en'];
+export const HOME_LANGS: HomeLang[] = ['ru', 'en', 'kg'];
 export const WHATSAPP_URL = 'https://wa.me/996222472222';
 
 // Временно, для показа: в тестовой базе у машин нет рабочих фото
