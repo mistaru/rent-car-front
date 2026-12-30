@@ -7,7 +7,8 @@ export function useRentalLang() {
   const r = computed(() => RENTAL_TEXTS[lang.value]);
 
   function tr(name: string) {
-    return BACKEND_NAMES[name]?.[lang.value] ?? name;
+    // В названиях с сервера бывают переносы строк и лишние пробелы
+    return BACKEND_NAMES[name?.replace(/\s+/g, ' ').trim()]?.[lang.value] ?? name;
   }
 
   return { t, r, tr };
