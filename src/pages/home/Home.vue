@@ -67,21 +67,18 @@
 
       <section id="clients" class="home__container home-section">
         <h2>{{ v3.clientsTitle }}</h2>
-        <div v-if="IS_TEST_SITE" class="home-grid v1-clients">
-          <figure v-for="(place, i) in v3.testPlaces" :key="place" class="v1-photo">
-            <img :src="`/demo/client-${i + 1}.svg`" alt="">
-            <b>{{ v3.testPhoto }}</b>
-            <figcaption>{{ place }}</figcaption>
-          </figure>
-          <blockquote class="v1-review">
-            <b>{{ v3.testReview }}</b>
-            <p>{{ v3.reviewText }}</p>
-            <cite>{{ v3.reviewAuthor }}</cite>
-          </blockquote>
-        </div>
-        <div class="v1-tripadvisor">
-          <span>Мы есть на Tripadvisor</span>
-          <a :href="TRIPADVISOR_URL" target="_blank" rel="noopener" class="home-btn home-btn--blue">Смотреть на Tripadvisor</a>
+        <div class="home-grid">
+          <article v-for="review in REVIEWS" :key="review.author" class="v1-review">
+            <img :src="review.photo" :alt="review.car">
+            <small>Из нашего парка: {{ review.car }}</small>
+            <p>{{ review.text }}</p>
+            <a :href="TRIPADVISOR_URL" target="_blank" rel="noopener">{{ review.author }}, отзыв на Tripadvisor</a>
+          </article>
+          <div class="v1-tripadvisor">
+            <h3>Мы есть на Tripadvisor</h3>
+            <p>Оценка 5,0 из 5, 7 отзывов</p>
+            <a :href="TRIPADVISOR_URL" target="_blank" rel="noopener" class="home-btn home-btn--gold">Смотреть на Tripadvisor</a>
+          </div>
         </div>
       </section>
 
@@ -101,7 +98,7 @@
 </template>
 
 <script setup lang="ts">
-import { IS_TEST_SITE, useHomeLang, useHomeVehicles } from '@/composables/useHome';
+import { useHomeLang, useHomeVehicles } from '@/composables/useHome';
 import HomeCars from '@/components/home/HomeCars.vue';
 import HomeFooter from '@/components/home/HomeFooter.vue';
 import HomeHeader from '@/components/home/HomeHeader.vue';
@@ -109,6 +106,21 @@ import { HOME_V2_TEXTS } from '@/const/home-v2-texts';
 import { HOME_V3_TEXTS } from '@/const/home-v3-texts';
 
 const TRIPADVISOR_URL = 'https://www.tripadvisor.ru/Attraction_Review-g293948-d33095352-Reviews-Iron_Horse_Asia-Bishkek.html';
+// Пересказ, а не цитаты: тексты отзывов принадлежат авторам
+const REVIEWS = [
+  {
+    author: 'Stan T., сентябрь 2026',
+    car: 'Toyota 4Runner',
+    photo: '/clients/toyota-4runner.jpg',
+    text: 'Три недели путешествовал по Кыргызстану на 4Runner с палаткой на крыше. Доволен состоянием машины и общением с командой, хотя походного снаряжения хотелось бы больше.',
+  },
+  {
+    author: 'Mizzy K., сентябрь 2026',
+    car: 'Toyota Land Cruiser 200',
+    photo: '/clients/toyota-land-cruiser-200.jpg',
+    text: 'Ездили с друзьями по грунтовым дорогам южного берега озера. Полный привод справился, а машину выдали чистой и исправной.',
+  },
+];
 
 // Точная копия макета: только русский, без переключателя языков
 const { lang, t } = useHomeLang();
@@ -131,41 +143,30 @@ const { vehicles } = useHomeVehicles(3);
   a { display: inline-block; padding: 10px 8px 10px 0; font-weight: 600; color: #0b2f63; text-decoration: underline; }
 }
 
-.v1-clients { margin-bottom: 36px; }
-
-.v1-photo {
-  position: relative;
-  margin: 0;
-  background: #fff;
-  border: 2px solid #0b2f63;
-
-  img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
-  b { position: absolute; top: 14px; left: 14px; padding: 4px 12px; background: #fff; color: #0b2f63; }
-  figcaption { padding: 14px 20px; font-weight: 600; color: #0b2f63; }
-}
-
 .v1-review {
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  gap: 14px;
-  margin: 0;
-  padding: 28px;
-  background: #0b2f63;
-  color: #fff;
+  background: #fff;
+  border: 2px solid #0b2f63;
+  color: #0b2f63;
 
-  b { align-self: flex-start; padding: 4px 12px; background: #fff; color: #0b2f63; }
-  p { margin: 0; font-size: 18px; line-height: 1.6; }
-  cite { font-style: normal; }
+  img { display: block; width: 100%; aspect-ratio: 6 / 5; object-fit: cover; }
+  small { padding: 12px 20px 0; font-size: 14px; color: #3c4658; }
+  p { margin: 0; padding: 10px 20px; line-height: 1.6; color: #1b2433; }
+  a { margin-top: auto; padding: 10px 20px 20px; font-weight: 600; color: inherit; text-decoration: underline; }
 }
 
 .v1-tripadvisor {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 16px 24px;
-  font-size: 20px;
-  font-weight: 600;
-  color: #0b2f63;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 16px;
+  padding: 28px;
+  background: #0b2f63;
+  color: #fff;
+
+  h3 { font-size: 26px; line-height: 1.3; }
+  p { margin: 0; font-size: 18px; }
 }
 </style>
