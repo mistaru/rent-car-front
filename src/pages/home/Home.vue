@@ -64,6 +64,7 @@
             <p>{{ rule.text }}</p>
           </div>
         </div>
+        <a href="/iron-horse-rent-contract.pdf" target="_blank" rel="noopener" class="home-btn home-btn--gold home-btn--lg home-section__more">{{ t.openContract }}</a>
       </section>
 
       <section id="clients" class="home__container home-section">
