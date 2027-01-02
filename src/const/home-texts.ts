@@ -29,7 +29,8 @@ const ru = {
   ],
   social: 'Мы также есть',
   rulesTitle: 'Условия аренды',
-  openContract: 'Договор аренды (PDF)',
+  contract: 'Договор аренды полностью',
+  downloadContract: 'Скачать PDF',
   rules: [
     { title: 'Документы', text: 'Кыргызское водительское удостоверение, международное водительское удостоверение для иностранных граждан или нотариально удостоверенный перевод на русский язык.' },
     { title: 'Территория аренды', text: 'Кыргызстан, Казахстан, Узбекистан.' },
@@ -102,7 +103,8 @@ export const HOME_TEXTS: Record<HomeLang, typeof ru> = {
     ],
     social: 'We are also on',
     rulesTitle: 'Rental conditions',
-    openContract: 'Rental contract (PDF)',
+    contract: 'Full rental contract',
+    downloadContract: 'Download PDF',
     rules: [
       { title: 'Documents', text: 'Kyrgyz driving license, international driving license for foreign citizens, or a notarized translation into Russian.' },
       { title: 'Rental area', text: 'Kyrgyzstan, Kazakhstan, Uzbekistan.' },
@@ -169,7 +171,8 @@ export const HOME_TEXTS: Record<HomeLang, typeof ru> = {
     ],
     social: 'Биз ошондой эле',
     rulesTitle: 'Ижара шарттары',
-    openContract: 'Ижара келишими (PDF)',
+    contract: 'Ижара келишими толугу менен',
+    downloadContract: 'PDF жүктөп алуу',
     rules: [
       { title: 'Документтер', text: 'КР айдоочулук күбөлүгү, чет элдик жарандар үчүн эл аралык күбөлүк же нотариус күбөлөндүргөн орус тилине котормо.' },
       { title: 'Ижара аймагы', text: 'Кыргызстан, Казакстан, Өзбекстан.' },

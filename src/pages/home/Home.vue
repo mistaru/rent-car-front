@@ -64,7 +64,11 @@
             <p>{{ rule.text }}</p>
           </div>
         </div>
-        <a href="/iron-horse-rent-contract.pdf" target="_blank" rel="noopener" class="home-btn home-btn--gold home-btn--lg home-section__more">{{ t.openContract }}</a>
+        <details class="v1-contract">
+          <summary>{{ t.contract }}</summary>
+          <iframe :src="`${CONTRACT_URL}#navpanes=0`" :title="t.contract" loading="lazy" />
+          <a :href="CONTRACT_URL" download class="home-btn home-btn--gold">{{ t.downloadContract }}</a>
+        </details>
       </section>
 
       <section id="clients" class="home__container home-section">
@@ -109,6 +113,7 @@ import HomeFooter from '@/components/home/HomeFooter.vue';
 import HomeHeader from '@/components/home/HomeHeader.vue';
 
 const TRIPADVISOR_URL = 'https://www.tripadvisor.ru/Attraction_Review-g293948-d33095352-Reviews-Iron_Horse_Asia-Bishkek.html';
+const CONTRACT_URL = '/iron-horse-rent-contract.pdf';
 const REVIEW_CARS = [
   { name: 'Toyota 4Runner', photo: '/clients/toyota-4runner.jpg' },
   { name: 'Toyota Land Cruiser 200', photo: '/clients/toyota-land-cruiser-200.jpg' },
@@ -120,6 +125,17 @@ const { vehicles } = useHomeVehicles(3);
 
 <style lang="scss" src="@/styles/home.scss"></style>
 <style lang="scss" scoped>
+.v1-contract {
+  margin-top: 28px;
+  padding: 0 24px;
+  background: #fff;
+  border: 2px solid #0b2f63;
+
+  summary { padding: 18px 0; font-weight: 600; font-size: 17px; color: #0b2f63; cursor: pointer; }
+  iframe { display: block; width: 100%; height: 80vh; border: 0; }
+  a { margin: 16px 0 24px; }
+}
+
 .v1-about {
   padding: 24px;
   background: #fff;
