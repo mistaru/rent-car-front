@@ -108,7 +108,7 @@ export const HOME_TEXTS: Record<HomeLang, typeof ru> = {
       { title: 'Rental area', text: 'Kyrgyzstan, Kazakhstan, Uzbekistan.' },
       { title: 'Security deposit', text: '$500 in cash, refunded upon return of the car.' },
       { title: 'Payment', text: 'Bank transfer, cash, credit cards.' },
-      { title: 'Insurance', text: 'Travel with peace of mind: every car is insured, including third-party liability. If an insured event happens, you pay only the first $500, and insurance covers the rest of the damage to the car.' },
+      { title: 'Insurance', text: 'Travel with peace of mind: every car is insured, including third-party liability, with a $500 deductible. If an insured event happens, you pay only the first $500, and insurance covers the rest of the damage to the car.' },
       { title: 'Driving experience', text: 'From 3 years.' },
       { title: 'Age', text: 'From 23 to 60 years old.' },
     ],
